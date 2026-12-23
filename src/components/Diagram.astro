@@ -1,0 +1,79 @@
+---
+import type { Kotak } from '../data/skenario';
+interface Props { kolom: Kotak[][]; alt: string }
+const { kolom, alt } = Astro.props;
+
+// Garis dibuat sedikit goyang seperti spidol. Pengacaknya berbenih, jadi hasil build selalu sama.
+let benih = 7;
+const acak = (n = 2) => {
+  benih = (benih * 16807) % 2147483647;
+  return (benih / 2147483647 - 0.5) * 2 * n;
+};
+const f = (n: number) => n.toFixed(1);
+
+function kotakPath(x: number, y: number, w: number, h: number) {
+  const a = () => acak(1.8);
+  return `M${f(x + a())} ${f(y + 5 + a())}Q${f(x)} ${f(y)} ${f(x + 6)} ${f(y + a())}Q${f(x + w / 2)} ${f(y + a() * 1.6)} ${f(x + w - 5)} ${f(y + a())}Q${f(x + w)} ${f(y)} ${f(x + w + a())} ${f(y + 6)}Q${f(x + w + a())} ${f(y + h / 2)} ${f(x + w + a())} ${f(y + h - 5)}Q${f(x + w)} ${f(y + h)} ${f(x + w - 6)} ${f(y + h + a())}Q${f(x + w / 2)} ${f(y + h + a() * 1.6)} ${f(x + 5)} ${f(y + h + a())}Q${f(x)} ${f(y + h)} ${f(x + a())} ${f(y + h - 6)}Q${f(x + a())} ${f(y + h / 2)} ${f(x + a())} ${f(y + 3)}`;
+}
+
+function susun(tegak: boolean) {
+  const W = tegak ? 340 : 760;
+  const w = tegak ? 104 : 146;
+  const h = tegak ? 52 : 64;
+  const lebar = tegak ? 340 : 250;
+  const jarakUtama = tegak ? h + 40 : (W - 8 - w) / (kolom.length - 1);
+  const H = tegak ? jarakUtama * (kolom.length - 1) + h + 8 : lebar;
+  const pos = kolom.map((isi, i) =>
+    isi.map((k, j) => {
+      const ukuran = tegak ? w : h;
+      const sela = tegak ? 11 : 24;
+      const mulai = (lebar - (isi.length * ukuran + (isi.length - 1) * sela)) / 2;
+      const silang = mulai + j * (ukuran + sela);
+      const utama = 4 + i * jarakUtama;
+      return { ...k, x: tegak ? silang : utama, y: tegak ? utama : silang };
+    })
+  );
+  const panah = pos.slice(0, -1).flatMap((isi, i) =>
+    isi.flatMap((a) =>
+      pos[i + 1].map((b) => {
+        const [x1, y1, x2, y2] = tegak
+          ? [a.x + w / 2, a.y + h + 5, b.x + w / 2, b.y - 6]
+          : [a.x + w + 5, a.y + h / 2, b.x - 6, b.y + h / 2];
+        const sudut = Math.atan2(y2 - y1, x2 - x1);
+        const ujung = (d: number) => `${f(x2 - 10 * Math.cos(sudut + d))} ${f(y2 - 10 * Math.sin(sudut + d))}`;
+        return `M${f(x1)} ${f(y1)}Q${f((x1 + x2) / 2 + acak(3))} ${f((y1 + y2) / 2 + acak(3))} ${f(x2)} ${f(y2)}M${ujung(0.5)}L${f(x2)} ${f(y2)}L${ujung(-0.5)}`;
+      })
+    )
+  );
+  return { W, H, w, h, pos: pos.flat(), panah, font: tegak ? 15 : 18 };
+}
+const bentuk = [
+  { kelas: 'datar', ...susun(false) },
+  { kelas: 'tegak', ...susun(true) },
+];
+---
+<div class="diagram" role="img" aria-label={alt}>
+  {bentuk.map((b) => (
+    <svg class={b.kelas} viewBox={`0 0 ${b.W} ${f(b.H)}`} aria-hidden="true">
+      {b.panah.map((d) => <path class="garis" d={d} pathLength="1" />)}
+      {b.pos.map((k) => (
+        <g class:list={{ inti: k.inti }}>
+          <path class="garis" d={kotakPath(k.x, k.y, b.w, b.h)} pathLength="1" />
+          {k.teks.map((t, i) => (
+            <text x={k.x + b.w / 2} y={k.y + b.h / 2 + (i - (k.teks.length - 1) / 2) * b.font * 1.15} font-size={b.font}>{t}</text>
+          ))}
+        </g>
+      ))}
+    </svg>
+  ))}
+</div>
+<style>
+  .diagram { container-type: inline-size; }
+  svg { display: block; width: 100%; height: auto; }
+  .tegak { display: none; max-width: 420px; margin-inline: auto; }
+  @container (max-width: 560px) { .datar { display: none; } .tegak { display: block; } }
+  .garis { fill: none; stroke: var(--spidol); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  text { font-family: var(--tulis); font-weight: 600; fill: var(--tinta); text-anchor: middle; dominant-baseline: central; }
+  .inti .garis { fill: var(--spidol); }
+  .inti text { fill: #fff; }
+</style>

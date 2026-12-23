@@ -1,0 +1,28 @@
+---
+// Tokoh "masalah pelanggan" untuk tiap skenario.
+interface Props { jenis: 'telepon' | 'surat' | 'tanya' }
+const { jenis } = Astro.props;
+---
+<svg class="tokoh" viewBox="0 0 100 90" aria-hidden="true">
+  {jenis === 'telepon' && <>
+    <path class="badan" d="M22 42h56l10 32q2 9-8 9H20q-10 0-8-9z" />
+    <path class="badan" d="M8 34Q6 10 50 10t42 24q0 8-8 8H74q-7 0-7-8V29H33v5q0 7-7 7H16q-8 0-8-7z" />
+    <path class="muka-t" d="M36 55l8 6-8 6M64 55l-8 6 8 6M44 75q6-6 12 0" />
+  </>}
+  {jenis === 'surat' && <>
+    <path class="badan" d="M10 22q0-8 8-8h64q8 0 8 8v50q0 8-8 8H18q-8 0-8-8z" />
+    <path class="lipat" d="M12 19l34 25q4 3 8 0l34-25" />
+    <path class="muka-t" d="M36 56v3M64 56v3M43 69q7-6 14 0" />
+  </>}
+  {jenis === 'tanya' && <>
+    <path class="badan" d="M10 36Q10 8 50 8t40 28-40 28q-6 0-11-1L22 80l2-22Q10 51 10 36z" />
+    <path class="muka-t" d="M37 32v4M63 32v4M44 48h12M31 23q6-5 11-2M58 19q7 0 10 5" />
+  </>}
+</svg>
+<style>
+  svg { width: 100%; height: auto; display: block; }
+  path { stroke-linecap: round; stroke-linejoin: round; }
+  .badan { fill: var(--spidol); }
+  .lipat { fill: none; stroke: #ffffff8c; stroke-width: 4; }
+  .muka-t { fill: none; stroke: #fff; stroke-width: 4.5; }
+</style>

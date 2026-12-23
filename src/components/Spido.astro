@@ -1,0 +1,37 @@
+---
+// Maskot spidol. Warnanya mengikuti --spidol, matanya mengikuti kursor.
+---
+<svg class="spido" viewBox="0 0 150 190" aria-hidden="true">
+  <g class="kaki-spido"><path d="M58 158v18q0 6-10 6M92 158v18q0 6 10 6" /></g>
+  <path class="tangan kiri" d="M42 108Q18 112 14 134" />
+  <path class="tangan kanan" d="M108 104Q132 98 136 72" />
+  <path class="isi" d="M42 62h66v86q0 14-14 14H56q-14 0-14-14z" />
+  <path class="teduh" d="M96 62h12v86q0 14-14 14h-8q10-2 10-14z" />
+  <path class="tutup" d="M50 62V30q0-8 8-8h6l4-12q7-6 14 0l4 12h6q8 0 8 8v32z" />
+  <path class="kilau" d="M59 34v18" />
+  <path class="sabuk" d="M42 62h66v8H42z" />
+  <g class="mata">
+    <circle cx="61" cy="96" r="11" /><circle cx="89" cy="96" r="11" />
+    <g class="pupil"><circle cx="61" cy="96" r="5.5" /><circle cx="89" cy="96" r="5.5" /></g>
+  </g>
+  <path class="pipi" d="M48 113h9M93 113h9" />
+  <path class="mulut" d="M67 114q8 10 16 0" />
+</svg>
+<style>
+  svg { width: 100%; height: auto; display: block; overflow: visible; }
+  path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .kaki-spido path, .tangan { stroke: var(--tinta); stroke-width: 6; }
+  .isi { fill: #fff; }
+  .teduh { fill: #dfe3ea; }
+  .tutup, .sabuk { fill: var(--spidol); transition: fill 0.3s; }
+  .kilau { stroke: #fff; stroke-width: 5; opacity: 0.55; }
+  .mata > circle { fill: #fff; stroke: var(--tinta); stroke-width: 3; }
+  .pupil circle { fill: var(--tinta); }
+  .pipi { stroke: #ff8fb4; stroke-width: 7; }
+  .mulut { stroke: var(--tinta); stroke-width: 4; }
+  .kanan { transform-origin: 108px 104px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .kanan { animation: lambai 1s ease-in-out 3 alternate; }
+    @keyframes lambai { to { transform: rotate(14deg); } }
+  }
+</style>

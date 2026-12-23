@@ -1,0 +1,79 @@
+---
+import Spido from './Spido.astro';
+// Permainan kecil: pilih tiga komponen untuk pelanggan rekaan.
+const komponen = [
+  { nama: 'Satu antrean pesan', cocok: true, kata: 'Pas. WhatsApp dan telepon tidak lagi tercecer di dua ponsel.' },
+  { nama: 'Robot penyambut', cocok: false, kata: 'Lucu, tetapi pelanggannya memesan lewat WhatsApp, bukan di pintu.' },
+  { nama: 'Integrasi kasir', cocok: true, kata: 'Bagus. Pesanan langsung masuk ke kasir tanpa disalin ulang.' },
+  { nama: 'Dasbor 40 grafik', cocok: false, kata: 'Banyak grafik, tetapi pesanannya tetap terlewat.' },
+  { nama: 'Notifikasi otomatis', cocok: true, kata: 'Tepat. Pelanggan tahu pesanannya diterima dan kapan siap.' },
+  { nama: 'Ganti semua sistem', cocok: false, kata: 'Anggarannya habis sebelum kopinya diseduh.' },
+];
+---
+<div class="rakit" data-senang="0">
+  <div class="klien">
+    <svg viewBox="0 0 160 170" aria-hidden="true">
+      <path class="uap" d="M62 34q-8-10 0-18t0-14M92 34q-8-10 0-18t0-14" />
+      <path class="gagang" d="M122 74q30-4 26 24t-34 24" />
+      <path class="cangkir" d="M24 52h102l-9 88q-2 18-20 18H53q-18 0-20-18z" />
+      <path class="bayang" d="M106 52h20l-9 88q-2 18-20 18h-9q9-4 10-18z" />
+      <path class="kopi" d="M20 46h110q6 0 6 6t-6 6H20q-6 0-6-6t6-6z" />
+      <circle cx="56" cy="94" r="5.5" /><circle cx="92" cy="94" r="5.5" />
+      <path class="m m0" d="M62 122q12-14 24 0" /><path class="m m1" d="M63 117h22" />
+      <path class="m m2" d="M62 114q12 10 24 0" /><path class="m m3" d="M58 110q16 26 32 0z" />
+    </svg>
+    <p><b>Kopi Senja</b> (pelanggan rekaan)</p>
+    <p>“Pesanan WhatsApp sering terlewat. Anggaran kami cukup untuk tiga komponen.”</p>
+  </div>
+  <div class="meja">
+    <ol class="slot" aria-label="Rancangan Anda"><li></li><li></li><li></li></ol>
+    <div class="stiker" role="group" aria-label="Pilih tiga komponen">
+      {komponen.map((k) => <button type="button" aria-pressed="false" data-cocok={k.cocok ? '1' : '0'} data-kata={k.kata}>{k.nama}</button>)}
+    </div>
+    <div class="komentar">
+      <div class="mini"><Spido /></div>
+      <p role="status">Tempel tiga stiker. Saya beri komentar sambil jalan.</p>
+      <button type="button" class="ulang" hidden>Coba lagi</button>
+    </div>
+  </div>
+</div>
+<script>
+  const akar = document.querySelector<HTMLElement>('.rakit')!;
+  const tombol = [...akar.querySelectorAll<HTMLButtonElement>('.stiker button')];
+  const slot = [...akar.querySelectorAll<HTMLElement>('.slot li')];
+  const kata = akar.querySelector<HTMLElement>('[role=status]')!;
+  const ulang = akar.querySelector<HTMLButtonElement>('.ulang')!;
+  let pilihan: HTMLButtonElement[] = [];
+  const penutup = [
+    'Belum kena sasaran. Kembali ke pertanyaan awal: di mana pesanannya hilang?',
+    'Satu sudah tepat. Dua lainnya menarik, tetapi tidak menjawab masalahnya.',
+    'Hampir. Satu komponen lagi belum menjawab pesanan yang terlewat.',
+    'Kopi Senja tersenyum. Rancangan Anda sederhana, sesuai anggaran, dan bisa didemokan.',
+  ];
+
+  function gambar(pesan: string) {
+    slot.forEach((s, i) => { s.textContent = pilihan[i]?.textContent ?? ''; });
+    tombol.forEach((t) => t.setAttribute('aria-pressed', String(pilihan.includes(t))));
+    const cocok = pilihan.filter((t) => t.dataset.cocok === '1').length;
+    akar.dataset.senang = String(cocok);
+    const penuh = pilihan.length === 3;
+    kata.textContent = penuh ? `${pesan} ${penutup[cocok]}` : pesan;
+    ulang.hidden = !penuh;
+  }
+  tombol.forEach((t) => t.addEventListener('click', () => {
+    if (pilihan.includes(t)) {
+      pilihan = pilihan.filter((p) => p !== t);
+      gambar('Dilepas dulu. Mengubah rancangan itu bagian dari prosesnya.');
+    } else if (pilihan.length === 3) {
+      kata.textContent = 'Anggarannya hanya cukup untuk tiga. Lepas satu stiker dulu.';
+    } else {
+      pilihan.push(t);
+      gambar(t.dataset.kata!);
+    }
+  }));
+  ulang.addEventListener('click', () => {
+    pilihan = [];
+    gambar('Papan sudah bersih. Apa yang dicoba kali ini?');
+    tombol[0].focus();
+  });
+</script>

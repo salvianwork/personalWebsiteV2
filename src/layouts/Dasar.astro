@@ -1,0 +1,51 @@
+---
+import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/shantell-sans';
+import '../styles/global.css';
+import Spido from '../components/Spido.astro';
+import { draf, kontak, profil } from '../data/profil';
+interface Props { judul?: string; ringkas?: string }
+const { judul, ringkas = profil.intro } = Astro.props;
+const title = judul ? `${judul} | ${profil.nama}` : `${profil.nama}, ${profil.peran}`;
+const akar = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={ringkas} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={ringkas} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#ffb8d2" />
+    {draf && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href={`${akar}favicon.svg`} />
+  </head>
+  <body>
+    <a class="lompat" href="#isi">Langsung ke isi</a>
+    <header class="atas pita">
+      <a class="nama" href={akar}>{profil.nama}</a>
+      <nav aria-label="Utama">
+        <a href={`${akar}#coba`}>Tantangan</a>
+        <a href={`${akar}#skenario`}>Skenario</a>
+        <a href={`${akar}#cara-kerja`}>Cara kerja</a>
+        <a href={`${akar}#pengalaman`}>Pengalaman</a>
+        <a href={`${akar}#kontak`}>Kontak</a>
+      </nav>
+    </header>
+    <main id="isi"><slot /></main>
+    <footer id="kontak" class="pita kontak">
+      <div class="mini"><Spido /></div>
+      <h2>Bawa masalahnya, saya bawa spidolnya.</h2>
+      <div class="jalur">
+        {kontak.email && <a class="tombol" href={`mailto:${kontak.email}`}>{kontak.email}</a>}
+        {kontak.linkedin && <a class="tombol" href={kontak.linkedin} rel="me">LinkedIn</a>}
+        {kontak.cv && <a class="tombol" href={kontak.cv}>Unduh CV</a>}
+        {draf && !kontak.email && !kontak.linkedin && <p>Email dan LinkedIn akan tampil di sini setelah diisi.</p>}
+      </div>
+      <p class="kaki">{profil.nama}, {profil.peran}{draf && '. Situs ini masih draf.'}</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "personal-website-v2",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/shantell-sans": "^5.3.1",
+    "astro": "^7.5.3"
+  }
+}
