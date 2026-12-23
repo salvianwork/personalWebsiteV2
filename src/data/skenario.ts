@@ -2,15 +2,19 @@
 // `kolom` menggambar diagram dari kiri ke kanan. Tiap kotak berisi satu atau dua
 // baris teks, paling panjang 12 karakter per baris agar muat di ponsel.
 
-export type Kotak = { teks: string[]; arti: string; inti?: boolean };
+export type Kotak = {
+  teks: string[];
+  jenis: 'masuk' | 'data' | 'proses' | 'orang' | 'laporan';
+  arti: string;
+  inti?: boolean;
+};
 export type Skenario = {
   slug: string;
-  spidol: 'biru' | 'merah' | 'hitam';
-  tokoh: 'telepon' | 'surat' | 'tanya';
   tombol: string;
   judul: string;
   kutipan: string;
   situasi: string;
+  lapis: string[]; // nama tiap kolom diagram
   kolom: Kotak[][];
   alur: string;
   tanya: { q: string; alasan: string }[];
@@ -22,24 +26,23 @@ export type Skenario = {
 export const skenario: Skenario[] = [
   {
     slug: 'prospek-tercecer',
-    spidol: 'biru',
-    tokoh: 'telepon',
     tombol: 'Prospek tercecer',
     judul: 'Merapikan prospek sebelum menambah target penjualan',
     kutipan: 'Prospek banyak, tetapi yang ditelepon hanya sebagian.',
     situasi:
       'Permintaan pertama biasanya “kami butuh lebih banyak prospek”. Padahal prospek yang ada sering tersimpan di lembar kerja berbeda, dihubungi dua orang sekaligus, atau dibiarkan sampai dingin.',
+    lapis: ['Sumber', 'Penyatuan', 'Pengolahan', 'Hasil'],
     kolom: [
-      [{ teks: ['Situs web'],
-          arti: 'Formulir di situs mengirim prospek langsung, jadi tidak ada lagi salin tempel dari email.' }, { teks: ['Pameran'],
-          arti: 'Kartu nama dari pameran dipindai hari itu juga, sebelum orangnya lupa pernah bertemu.' }, { teks: ['Rujukan'],
+      [{ teks: ['Situs web'], jenis: 'masuk',
+          arti: 'Formulir di situs mengirim prospek langsung, jadi tidak ada lagi salin tempel dari email.' }, { teks: ['Pameran'], jenis: 'masuk',
+          arti: 'Kartu nama dari pameran dipindai hari itu juga, sebelum orangnya lupa pernah bertemu.' }, { teks: ['Rujukan'], jenis: 'orang',
           arti: 'Rujukan sering paling hangat. Sumbernya dicatat supaya perujuknya bisa diberi kabar.' }],
-      [{ teks: ['Satu data', 'prospek'], inti: true,
+      [{ teks: ['Satu data', 'prospek'], jenis: 'data', inti: true,
           arti: 'Ini jantungnya. Data ganda digabung, sehingga satu orang tidak ditelepon dua kali.' }],
-      [{ teks: ['Skor', 'prioritas'],
-          arti: 'Skor membantu memilih siapa yang dihubungi pagi ini, bukan siapa yang paling atas di daftar.' }, { teks: ['Pembagian', 'otomatis'],
+      [{ teks: ['Skor', 'prioritas'], jenis: 'proses',
+          arti: 'Skor membantu memilih siapa yang dihubungi pagi ini, bukan siapa yang paling atas di daftar.' }, { teks: ['Pembagian', 'otomatis'], jenis: 'proses',
           arti: 'Setiap prospek langsung punya pemilik. Tidak ada lagi “saya kira kamu yang pegang”.' }],
-      [{ teks: ['Laporan', 'pipeline'],
+      [{ teks: ['Laporan', 'pipeline'], jenis: 'laporan',
           arti: 'Tim dan pimpinan membaca angka yang sama, jadi rapat bisa membahas keputusan.' }],
     ],
     alur: 'Prospek dari semua sumber masuk ke satu data CRM dan yang ganda digabung. Skor membantu menentukan siapa dihubungi lebih dulu, pembagian otomatis memastikan setiap prospek punya pemilik, dan pimpinan membaca laporan pipeline yang sama dengan tim.',
@@ -66,23 +69,22 @@ export const skenario: Skenario[] = [
   },
   {
     slug: 'kanal-terpisah',
-    spidol: 'merah',
-    tokoh: 'surat',
     tombol: 'Kanal terpisah',
     judul: 'Menyatukan telepon, WhatsApp, dan email dalam satu layar',
     kutipan: 'Pelanggan harus mengulang cerita setiap pindah kanal.',
     situasi:
       'Tiap kanal sering dibeli di waktu berbeda dan dikelola tim berbeda. Pelanggan yang sudah menulis di WhatsApp tetap ditanya dari awal saat menelepon, dan pimpinan tidak punya satu angka yang bisa dipercaya.',
+    lapis: ['Kanal', 'Penyatuan', 'Penanganan', 'Pencatatan'],
     kolom: [
-      [{ teks: ['Telepon'],
-          arti: 'Tetap penting untuk urusan mendesak. Riwayatnya sekarang ikut tersimpan.' }, { teks: ['WhatsApp'],
-          arti: 'Biasanya paling ramai. Pesan masuk ke tim, bukan ke ponsel pribadi seseorang.' }, { teks: ['Email'],
+      [{ teks: ['Telepon'], jenis: 'masuk',
+          arti: 'Tetap penting untuk urusan mendesak. Riwayatnya sekarang ikut tersimpan.' }, { teks: ['WhatsApp'], jenis: 'masuk',
+          arti: 'Biasanya paling ramai. Pesan masuk ke tim, bukan ke ponsel pribadi seseorang.' }, { teks: ['Email'], jenis: 'masuk',
           arti: 'Cocok untuk lampiran dan urusan resmi. Tidak perlu lagi kotak masuk bersama.' }],
-      [{ teks: ['Satu antrean', 'semua kanal'], inti: true,
+      [{ teks: ['Satu antrean', 'semua kanal'], jenis: 'proses', inti: true,
           arti: 'Semua kanal memakai aturan prioritas yang sama, jadi yang mendesak tidak kalah cepat.' }],
-      [{ teks: ['Layar', 'agen'],
+      [{ teks: ['Layar', 'agen'], jenis: 'orang',
           arti: 'Riwayat lintas kanal ada di satu layar. Pelanggan tidak perlu mengulang cerita.' }],
-      [{ teks: ['Data', 'CRM'],
+      [{ teks: ['Data', 'CRM'], jenis: 'data',
           arti: 'Percakapan tercatat kembali di sini, supaya tim berikutnya punya konteks.' }],
     ],
     alur: 'Semua kanal masuk ke satu antrean dengan aturan prioritas yang sama. Agen membuka satu layar berisi riwayat lintas kanal, dan setiap percakapan tercatat kembali ke CRM.',
@@ -109,23 +111,22 @@ export const skenario: Skenario[] = [
   },
   {
     slug: 'pertanyaan-berulang',
-    spidol: 'hitam',
-    tokoh: 'tanya',
     tombol: 'Pertanyaan berulang',
     judul: 'Memakai agen AI untuk pertanyaan rutin, dengan jalur ke manusia',
     kutipan: 'Tim kami menjawab pertanyaan yang sama sepanjang hari.',
     situasi:
       'Agen AI menarik saat demo, tetapi gagal bila sumber jawabannya usang atau pelanggan terjebak tanpa jalan ke manusia. Rancangan yang baik dimulai dari batasnya: apa yang boleh dijawab, dan kapan harus berhenti.',
+    lapis: ['Masuk', 'Keputusan', 'Rujukan', 'Pengawasan'],
     kolom: [
-      [{ teks: ['Pertanyaan', 'pelanggan'],
+      [{ teks: ['Pertanyaan', 'pelanggan'], jenis: 'masuk',
           arti: 'Mulai dari tiga topik yang paling sering muncul, bukan dari semua topik.' }],
-      [{ teks: ['Agen AI'], inti: true,
+      [{ teks: ['Agen AI'], jenis: 'proses', inti: true,
           arti: 'Menjawab hanya dari sumber yang disetujui, dan tahu kapan harus berhenti.' }],
-      [{ teks: ['Basis', 'pengetahuan'],
-          arti: 'Mutu jawaban bergantung pada halaman ini, jadi harus ada pemiliknya.' }, { teks: ['Sistem', 'pesanan'],
-          arti: 'Dipakai untuk memeriksa status pesanan yang sebenarnya, bukan menebak.' }, { teks: ['Agen', 'manusia'],
+      [{ teks: ['Basis', 'pengetahuan'], jenis: 'data',
+          arti: 'Mutu jawaban bergantung pada halaman ini, jadi harus ada pemiliknya.' }, { teks: ['Sistem', 'pesanan'], jenis: 'data',
+          arti: 'Dipakai untuk memeriksa status pesanan yang sebenarnya, bukan menebak.' }, { teks: ['Agen', 'manusia'], jenis: 'orang',
           arti: 'Jalan keluar yang selalu tersedia, lengkap dengan ringkasan percakapan.' }],
-      [{ teks: ['Tinjauan', 'kualitas'],
+      [{ teks: ['Tinjauan', 'kualitas'], jenis: 'laporan',
           arti: 'Contoh percakapan dibaca rutin. Kesalahan di sini jadi bahan perbaikan.' }],
     ],
     alur: 'Agen AI menjawab dari basis pengetahuan yang disetujui dan memeriksa status lewat sistem pesanan. Bila ragu atau diminta, percakapan pindah ke manusia beserta ringkasannya. Contoh percakapan ditinjau rutin.',

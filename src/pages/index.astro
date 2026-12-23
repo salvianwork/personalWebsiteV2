@@ -1,8 +1,7 @@
 ---
 import Dasar from '../layouts/Dasar.astro';
 import Diagram from '../components/Diagram.astro';
-import Spido from '../components/Spido.astro';
-import Tokoh from '../components/Tokoh.astro';
+import Lembar from '../components/Lembar.astro';
 import Rakit from '../components/Rakit.astro';
 import { keahlian, pengalaman, profil } from '../data/profil';
 import { skenario } from '../data/skenario';
@@ -16,44 +15,39 @@ const langkah = [
 ];
 ---
 <Dasar>
-  <section class="pita muka">
+  <section class="pita biru muka">
     <div class="sapa">
       <h1>{profil.judul}</h1>
-      <p>{profil.intro}</p>
-      <div class="jalur">
-        <a class="tombol" href="#skenario">Lihat skenario</a>
-        <a class="tombol sepi" href="#kontak">Hubungi saya</a>
+      <div>
+        <p>{profil.intro}</p>
+        <div class="jalur">
+          <a class="tombol" href="#skenario">Lihat skenario</a>
+          <a class="tombol sepi" href="#kontak">Hubungi saya</a>
+        </div>
       </div>
     </div>
-    <div class="alat">
-      <div class="papan">
-        {skenario.map((s) => (
-          <article class={`lembar ${s.spidol}`}>
-            <header><div class="ikon"><Tokoh jenis={s.tokoh} /></div><h2>“{s.kutipan}”</h2></header>
-            <Diagram kolom={s.kolom} alt={s.alur} />
-            <a href={`${akar}skenario/${s.slug}/`}>Lihat rancangan lengkap</a>
-          </article>
-        ))}
-      </div>
-      <fieldset class="baki">
+    <div class="kertas">
+      <fieldset class="tab">
         <legend class="sembunyi">Pilih masalah pelanggan</legend>
         {skenario.map((s, i) => (
-          <label class={s.spidol}>
-            <input type="radio" name="spidol" id={`pilih-${s.slug}`} checked={i === 0} />
+          <label>
+            <input type="radio" name="skenario" id={`pilih-${s.slug}`} checked={i === 0} />
             <span>{s.tombol}</span>
           </label>
         ))}
       </fieldset>
+      {skenario.map((s) => (
+        <div class="halaman">
+          <Lembar s={s} />
+          <dl class="kop">
+            <div><dt>Masalah</dt><dd>{s.kutipan}</dd></div>
+            <div><dt>Status</dt><dd>Rancangan ilustratif</dd></div>
+            <div><dt>Perancang</dt><dd>{profil.nama}</dd></div>
+            <a href={`${akar}skenario/${s.slug}/`}>Buka rancangan lengkap</a>
+          </dl>
+        </div>
+      ))}
     </div>
-    <div class="pemandu">
-      <p class="balon" role="status" data-suara>Hai, saya Spido. Ketuk kotak mana saja di papan, nanti saya jelaskan gunanya.</p>
-      <button type="button" id="spido" aria-label="Sapa Spido, si spidol"><Spido pose="tunjuk" /></button>
-    </div>
-    <svg class="tanaman" viewBox="0 0 150 260" aria-hidden="true">
-      <path fill="#1f7a5a" d="M74 176Q20 150 14 84q48 14 60 92zM78 176q-8-88 34-134 24 64-34 134zM80 178q14-52 60-62 0 50-60 62z" />
-      <path fill="#2f9a73" d="M74 176Q44 124 14 84q48 14 60 92zM78 176q8-76 34-134 24 64-34 134zM80 178q24-36 60-62 0 50-60 62z" />
-      <path fill="#fff" d="M38 172h80l-10 74q-2 10-12 10H60q-10 0-12-10z" /><path fill="#dfe4f3" d="M96 172h22l-10 74q-2 10-12 10H84q8-2 9-12z" />
-    </svg>
   </section>
 
   <section class="pita" id="skenario">
@@ -63,53 +57,50 @@ const langkah = [
     </div>
     <ul class="kisi">
       {skenario.map((s) => (
-        <li class={s.spidol}>
+        <li>
           <a href={`${akar}skenario/${s.slug}/`}>
+            <div class="cuplik"><Diagram kolom={s.kolom} lapis={s.lapis} label="" mini /></div>
             <h3>{s.judul}</h3>
             <p>Diukur dari {s.ukuran.map((u) => u.nama.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ', dan $1')}.</p>
-            <span class="buka">Buka rancangan <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 8h19M15 2l6 6-6 6" /></svg></span>
-            <div class="sosok"><Tokoh jenis={s.tokoh} /></div>
           </a>
         </li>
       ))}
     </ul>
   </section>
 
-  <section class="pita coba" id="coba">
+  <section class="pita kisi-halus" id="coba">
     <div class="pengantar">
-      <h2>Giliran Anda jadi solution architect</h2>
-      <p>Satu pelanggan, anggaran terbatas, enam pilihan. Mana tiga yang Anda tempel?</p>
+      <h2>Coba rancang dengan anggaran terbatas</h2>
+      <p>Presales yang baik tahu apa yang tidak perlu dijual. Pilih tiga dari enam komponen berikut.</p>
     </div>
     <Rakit />
   </section>
 
-  <section class="pita proses" id="cara-kerja">
-    <h2>Setiap tahap meninggalkan sesuatu yang bisa dipakai</h2>
-    <div class="jalan">
-      <svg viewBox="0 0 1240 90" preserveAspectRatio="none" aria-hidden="true"><path d="M10 45Q134 -5 258 45T506 45T754 45T1002 45T1240 40" /></svg>
-      <ol>
-        {langkah.map((l) => (
-          <li><h3>{l.nama}</h3><p>{l.isi}</p><p class="catat">{l.hasil}</p></li>
-        ))}
-      </ol>
-    </div>
+  <section class="pita" id="cara-kerja">
+    <h2>Setiap tahap meninggalkan dokumen yang bisa dipakai</h2>
+    <ol class="tahap">
+      {langkah.map((l) => (
+        <li>
+          <h3>{l.nama}</h3>
+          <p>{l.isi}</p>
+          <p class="berkas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8.5L19 7v14.5H6zM14 3v5h5M9 13h7M9 17h5" /></svg>{l.hasil}</p>
+        </li>
+      ))}
+    </ol>
   </section>
 
   <section class="pita tentang" id="tentang">
-    <div class="gantungan">
-      <div class="tali"></div>
-      <div class="kartunama">
-        <div class="foto"><Spido /></div>
-        <p class="nm">{profil.nama}</p>
-        <p>{profil.peran}</p>
-        {pengalaman.sertifikasi.map((x) => (
-          <p class="serti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{x}</p>
-        ))}
-      </div>
-    </div>
-    <div class="isi-tentang">
+    <div>
       <h2>Tentang saya</h2>
+      <dl class="data">
+        <div><dt>Nama</dt><dd>{profil.nama}</dd></div>
+        <div><dt>Jabatan</dt><dd>{profil.peran}</dd></div>
+        <div><dt>Sertifikasi</dt><dd>{pengalaman.sertifikasi.join(', ')}</dd></div>
+      </dl>
       {(keahlian.contoh || pengalaman.contoh) && <p class="tanda">Jabatan dan sertifikasi berasal dari LinkedIn. Daftar keahlian masih contoh, dan riwayat kerja menyusul.</p>}
+    </div>
+    <div>
+      <h3 class="sub">Keahlian</h3>
       <dl class="ahli">
         {keahlian.kelompok.map((k) => (
           <div><dt>{k.nama}</dt><dd>{k.isi.join(', ')}</dd></div>
@@ -118,37 +109,9 @@ const langkah = [
       <h3 class="sub">Pengalaman</h3>
       <ul class="riwayat">
         {pengalaman.daftar.map((p) => (
-          <li><h4>{p.jabatan}</h4><p class="tempat">{p.tempat}</p><p>{p.isi}</p></li>
+          <li><div><h4>{p.jabatan}</h4><p>{p.tempat}</p></div><p>{p.isi}</p></li>
         ))}
       </ul>
     </div>
   </section>
 </Dasar>
-<script>
-  const sapaan = [
-    'Pertanyaan yang baik lebih hemat daripada fitur tambahan.',
-    'Rahasia demo: tampilkan pekerjaan pelanggan, bukan semua menu.',
-    'Kalau diagramnya butuh lima lembar, masalahnya belum jelas.',
-    'Sudah coba tantangan merakit solusi di bawah? Pelanggannya secangkir kopi.',
-  ];
-  const komentar: Record<string, string> = {
-    'prospek-tercecer': 'Biru untuk prospek yang tercecer. Mulai dari kotak yang berwarna, itu intinya.',
-    'kanal-terpisah': 'Merah untuk kanal yang belum saling kenal. Ketuk kotaknya satu per satu.',
-    'pertanyaan-berulang': 'Hitam untuk pertanyaan yang itu-itu lagi. Perhatikan jalur ke manusianya.',
-  };
-  const balon = document.querySelector<HTMLElement>('.balon')!;
-  const spido = document.querySelector<HTMLButtonElement>('#spido')!;
-  let ke = 0;
-  spido.addEventListener('click', () => {
-    balon.textContent = sapaan[ke++ % sapaan.length];
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      spido.animate([{ translate: '0 0' }, { translate: '0 -22px' }, { translate: '0 0' }], { duration: 380, easing: 'ease-out' });
-    }
-  });
-  document.querySelectorAll<HTMLInputElement>('.baki input').forEach((r) =>
-    r.addEventListener('change', () => {
-      document.querySelectorAll('.kotak.pilih').forEach((x) => x.classList.remove('pilih'));
-      balon.textContent = komentar[r.id.replace('pilih-', '')];
-    })
-  );
-</script>

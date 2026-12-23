@@ -1,42 +1,33 @@
 ---
-import Spido from './Spido.astro';
-// Permainan kecil: pilih tiga komponen untuk pelanggan rekaan.
+// Latihan kecil: pilih tiga komponen untuk pelanggan rekaan.
 const komponen = [
   { nama: 'Satu antrean pesan', cocok: true, kata: 'Pas. WhatsApp dan telepon tidak lagi tercecer di dua ponsel.' },
-  { nama: 'Robot penyambut', cocok: false, kata: 'Lucu, tetapi pelanggannya memesan lewat WhatsApp, bukan di pintu.' },
+  { nama: 'Robot penyambut', cocok: false, kata: 'Menarik, tetapi pelanggannya memesan lewat WhatsApp, bukan di pintu.' },
   { nama: 'Integrasi kasir', cocok: true, kata: 'Bagus. Pesanan langsung masuk ke kasir tanpa disalin ulang.' },
   { nama: 'Dasbor 40 grafik', cocok: false, kata: 'Banyak grafik, tetapi pesanannya tetap terlewat.' },
   { nama: 'Notifikasi otomatis', cocok: true, kata: 'Tepat. Pelanggan tahu pesanannya diterima dan kapan siap.' },
   { nama: 'Ganti semua sistem', cocok: false, kata: 'Anggarannya habis sebelum kopinya diseduh.' },
 ];
 ---
-<div class="rakit" data-senang="0">
+<div class="rakit" data-cocok="0">
   <div class="klien">
-    <svg viewBox="0 0 320 250" aria-hidden="true">
-      <path class="uap" d="M126 48q-12-14 0-26t0-20M172 48q-12-14 0-26t0-20" />
-      <ellipse cx="156" cy="232" rx="118" ry="14" class="tatakan" /><ellipse cx="156" cy="228" rx="118" ry="13" fill="#fff" /><ellipse cx="156" cy="226" rx="78" ry="7" fill="#e4e7f1" />
-      <path class="gagang" d="M222 104q52-8 46 38t-62 40" />
-      <path fill="#fff" d="M76 66h160l-12 128q-3 32-35 32h-66q-32 0-35-32z" />
-      <path fill="#dfe4f3" d="M208 66h28l-12 128q-3 32-35 32h-20q26-6 29-34z" />
-      <path fill="#2448d8" d="M81 176h145l-2 18q-1 7-3 12H88q-3-5-4-12z" /><path fill="#0000002e" d="M200 176h26l-2 18q-1 7-3 12h-26z" />
-      <ellipse cx="156" cy="66" rx="80" ry="13" fill="#eef0f7" /><ellipse cx="156" cy="67" rx="68" ry="9" fill="#6b3d24" />
-      <g class="wajah">
-        <ellipse cx="128" cy="118" rx="8" ry="11" /><ellipse cx="176" cy="118" rx="8" ry="11" /><circle class="kilap" cx="131" cy="113" r="3.2" /><circle class="kilap" cx="179" cy="113" r="3.2" />
-        <ellipse class="pipi" cx="110" cy="138" rx="10" ry="6" /><ellipse class="pipi" cx="194" cy="138" rx="10" ry="6" />
-        <path class="m m0" d="M139 150q13-14 26 0" /><path class="m m1" d="M141 145h22" /><path class="m m2" d="M139 140q13 12 26 0" /><path class="m m3" d="M136 137q16 26 32 0z" />
-      </g>
-    </svg>
-    <p><b>Kopi Senja</b> (pelanggan rekaan)</p>
-    <p>“Pesanan WhatsApp sering terlewat. Anggaran kami cukup untuk tiga komponen.”</p>
+    <h3>Kopi Senja</h3>
+    <p class="tanda">Pelanggan rekaan, kedai kopi dengan tiga cabang</p>
+    <blockquote>“Pesanan WhatsApp sering terlewat. Anggaran kami cukup untuk tiga komponen.”</blockquote>
+    <div class="meter" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="skor"><b>0 dari 3</b> komponen menjawab masalahnya</p>
   </div>
   <div class="meja">
-    <ol class="slot" aria-label="Rancangan Anda"><li></li><li></li><li></li></ol>
+    <div class="rangkai">
+      <p>Pesanan masuk</p>
+      <ol class="slot" aria-label="Rancangan Anda"><li></li><li></li><li></li></ol>
+      <p>Pesanan selesai</p>
+    </div>
     <div class="stiker" role="group" aria-label="Pilih tiga komponen">
       {komponen.map((k) => <button type="button" aria-pressed="false" data-cocok={k.cocok ? '1' : '0'} data-kata={k.kata}>{k.nama}</button>)}
     </div>
     <div class="komentar">
-      <div class="mini"><Spido /></div>
-      <p role="status">Tempel tiga stiker. Saya beri komentar sambil jalan.</p>
+      <p role="status">Pilih tiga komponen. Setiap pilihan langsung ditanggapi.</p>
       <button type="button" class="ulang" hidden>Coba lagi</button>
     </div>
   </div>
@@ -50,43 +41,27 @@ const komponen = [
   let pilihan: HTMLButtonElement[] = [];
   const penutup = [
     'Belum kena sasaran. Kembali ke pertanyaan awal: di mana pesanannya hilang?',
-    'Satu sudah tepat. Dua lainnya menarik, tetapi tidak menjawab masalahnya.',
+    'Satu sudah tepat. Dua lainnya tidak menjawab masalahnya.',
     'Hampir. Satu komponen lagi belum menjawab pesanan yang terlewat.',
-    'Kopi Senja tersenyum. Rancangan Anda sederhana, sesuai anggaran, dan bisa didemokan.',
+    'Rancangan ini sederhana, sesuai anggaran, dan bisa didemokan.',
   ];
 
   function gambar(pesan: string) {
     slot.forEach((s, i) => { s.textContent = pilihan[i]?.textContent ?? ''; });
     tombol.forEach((t) => t.setAttribute('aria-pressed', String(pilihan.includes(t))));
     const cocok = pilihan.filter((t) => t.dataset.cocok === '1').length;
-    akar.dataset.senang = String(cocok);
+    akar.dataset.cocok = String(cocok);
+    akar.querySelector('.skor b')!.textContent = `${cocok} dari 3`;
     const penuh = pilihan.length === 3;
     kata.textContent = penuh ? `${pesan} ${penutup[cocok]}` : pesan;
     ulang.hidden = !penuh;
-    if (cocok === 3) rayakan();
-  }
-  // Potongan kertas sekali jalan saat rancangan tepat.
-  function rayakan() {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const meja = akar.querySelector<HTMLElement>('.meja')!;
-    for (let i = 0; i < 28; i++) {
-      const k = document.createElement('i');
-      k.className = 'kertas-kecil';
-      k.style.background = ['#2448d8', '#d8343a', '#ffcf4a', '#ff9db5'][i % 4];
-      k.style.left = `${8 + Math.random() * 84}%`;
-      meja.append(k);
-      k.animate(
-        [{ translate: '0 0', rotate: '0deg', opacity: 1 }, { translate: `${Math.random() * 120 - 60}px ${180 + Math.random() * 160}px`, rotate: `${Math.random() * 720}deg`, opacity: 0 }],
-        { duration: 900 + Math.random() * 700, easing: 'ease-in' }
-      ).finished.then(() => k.remove());
-    }
   }
   tombol.forEach((t) => t.addEventListener('click', () => {
     if (pilihan.includes(t)) {
       pilihan = pilihan.filter((p) => p !== t);
       gambar('Dilepas dulu. Mengubah rancangan itu bagian dari prosesnya.');
     } else if (pilihan.length === 3) {
-      kata.textContent = 'Anggarannya hanya cukup untuk tiga. Lepas satu stiker dulu.';
+      kata.textContent = 'Anggarannya hanya cukup untuk tiga. Lepas satu komponen dulu.';
     } else {
       pilihan.push(t);
       gambar(t.dataset.kata!);
@@ -94,7 +69,7 @@ const komponen = [
   }));
   ulang.addEventListener('click', () => {
     pilihan = [];
-    gambar('Papan sudah bersih. Apa yang dicoba kali ini?');
+    gambar('Rancangan dikosongkan. Apa yang dicoba kali ini?');
     tombol[0].focus();
   });
 </script>

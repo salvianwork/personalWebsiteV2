@@ -1,8 +1,5 @@
 ---
-// Maskot spidol. Warna tutupnya mengikuti --spidol, wajahnya mengikuti kursor.
-// `pose` menentukan lengan kanan: menunjuk ke papan atau melambai.
-interface Props { pose?: 'tunjuk' | 'lambai' }
-const { pose = 'lambai' } = Astro.props;
+// Pemandu kecil di panel diagram.
 const id = `spido-${Math.random().toString(36).slice(2, 8)}`;
 ---
 <svg class="spido" viewBox="0 0 220 300" aria-hidden="true">
@@ -11,9 +8,7 @@ const id = `spido-${Math.random().toString(36).slice(2, 8)}`;
   <path class="tinta" d="M90 246v32M130 246v32" />
   <path class="sepatu" d="M66 288q0-15 17-15h14v15zM154 288q0-15-17-15h-14v15z" />
   <path class="tinta" d="M62 160Q34 168 30 198" /><circle class="tangan" cx="30" cy="201" r="9" />
-  {pose === 'tunjuk'
-    ? <g class="lengan"><path class="tinta" d="M158 156Q184 154 200 132" /><circle class="tangan" cx="202" cy="129" r="9" /><path class="tinta tipis" d="M203 128l8-14" /></g>
-    : <g class="lengan"><path class="tinta" d="M158 156Q190 148 194 108" /><circle class="tangan" cx="194" cy="103" r="9" /></g>}
+  <g class="lengan"><path class="tinta" d="M158 156Q190 148 194 108" /><circle class="tangan" cx="194" cy="103" r="9" /></g>
   <g clip-path={`url(#${id})`}>
     <path fill="#fff" d="M60 92h100v156H60z" />
     <path fill="#dfe4f3" d="M140 92h20v156h-34q14-6 14-26z" />
@@ -32,10 +27,10 @@ const id = `spido-${Math.random().toString(36).slice(2, 8)}`;
 </svg>
 <style>
   svg { width: 100%; height: auto; display: block; overflow: visible; }
-  .tinta { fill: none; stroke: var(--tinta); stroke-width: 9; stroke-linecap: round; }
-  .tipis { stroke-width: 7; }
-  .tangan, .sepatu, .wajah ellipse, .mulut { fill: var(--tinta); }
-  .warna { fill: var(--spidol); transition: fill 0.3s; }
+  .tinta { fill: none; stroke: #c9d6f5; stroke-width: 9; stroke-linecap: round; }
+  .tangan, .sepatu { fill: #c9d6f5; }
+  .wajah ellipse, .mulut { fill: var(--tinta); }
+  .warna { fill: var(--merah); }
   .wajah .kilap { fill: #fff; }
   .wajah .pipi { fill: #ffb0c4; }
   .lengan { transform-origin: 158px 156px; }

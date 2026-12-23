@@ -1,0 +1,58 @@
+---
+import Diagram from './Diagram.astro';
+import Spido from './Spido.astro';
+import type { Skenario } from '../data/skenario';
+// Diagram beserta panel penjelas. Kotak inti terpilih lebih dulu.
+interface Props { s: Skenario }
+const { s } = Astro.props;
+const semua = s.kolom.flat();
+const awal = semua.findIndex((k) => k.inti);
+---
+<div class="lembar" data-awal={awal}>
+  <div class="gambar"><Diagram kolom={s.kolom} lapis={s.lapis} label={s.alur} /></div>
+  <div class="penjelas">
+    <div role="status">
+      <p class="urut">Bagian {awal + 1} dari {semua.length}</p>
+      <h3>{semua[awal].teks.join(' ')}</h3>
+      <p class="arti">{semua[awal].arti}</p>
+    </div>
+    <div class="telusur">
+      <div class="spido-kecil"><Spido /></div>
+      <button type="button" data-geser="-1" aria-label="Bagian sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+      <button type="button" data-geser="1">Telusuri <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+    </div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.lembar').forEach((l) => {
+    const kotak = [...l.querySelectorAll<SVGGElement>('.kotak')];
+    const jumlah = new Set(kotak.map((k) => k.dataset.i)).size;
+    const isi = (q: string, t: string) => { l.querySelector<HTMLElement>(q)!.textContent = t; };
+    let kini = Number(l.dataset.awal);
+
+    function pilih(i: number, tulis = true) {
+      kini = (i + jumlah) % jumlah;
+      const n = String(kini);
+      kotak.forEach((k) => {
+        k.classList.toggle('pilih', k.dataset.i === n);
+        k.setAttribute('aria-pressed', String(k.dataset.i === n));
+      });
+      l.querySelectorAll<SVGGElement>('.sambung').forEach((g) => g.classList.toggle('nyala', g.dataset.a === n || g.dataset.b === n));
+      if (!tulis) return;
+      const k = kotak.find((x) => x.dataset.i === n)!;
+      isi('.urut', `Bagian ${kini + 1} dari ${jumlah}`);
+      isi('h3', k.dataset.nama!);
+      isi('.arti', k.dataset.arti!);
+    }
+    kotak.forEach((k) => {
+      k.addEventListener('click', () => pilih(Number(k.dataset.i)));
+      k.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pilih(Number(k.dataset.i)); }
+      });
+    });
+    l.querySelectorAll<HTMLButtonElement>('[data-geser]').forEach((b) =>
+      b.addEventListener('click', () => pilih(kini + Number(b.dataset.geser)))
+    );
+    pilih(kini, false);
+  });
+</script>
