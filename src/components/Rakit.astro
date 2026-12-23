@@ -12,15 +12,19 @@ const komponen = [
 ---
 <div class="rakit" data-senang="0">
   <div class="klien">
-    <svg viewBox="0 0 160 170" aria-hidden="true">
-      <path class="uap" d="M62 34q-8-10 0-18t0-14M92 34q-8-10 0-18t0-14" />
-      <path class="gagang" d="M122 74q30-4 26 24t-34 24" />
-      <path class="cangkir" d="M24 52h102l-9 88q-2 18-20 18H53q-18 0-20-18z" />
-      <path class="bayang" d="M106 52h20l-9 88q-2 18-20 18h-9q9-4 10-18z" />
-      <path class="kopi" d="M20 46h110q6 0 6 6t-6 6H20q-6 0-6-6t6-6z" />
-      <circle cx="56" cy="94" r="5.5" /><circle cx="92" cy="94" r="5.5" />
-      <path class="m m0" d="M62 122q12-14 24 0" /><path class="m m1" d="M63 117h22" />
-      <path class="m m2" d="M62 114q12 10 24 0" /><path class="m m3" d="M58 110q16 26 32 0z" />
+    <svg viewBox="0 0 320 250" aria-hidden="true">
+      <path class="uap" d="M126 48q-12-14 0-26t0-20M172 48q-12-14 0-26t0-20" />
+      <ellipse cx="156" cy="232" rx="118" ry="14" class="tatakan" /><ellipse cx="156" cy="228" rx="118" ry="13" fill="#fff" /><ellipse cx="156" cy="226" rx="78" ry="7" fill="#e4e7f1" />
+      <path class="gagang" d="M222 104q52-8 46 38t-62 40" />
+      <path fill="#fff" d="M76 66h160l-12 128q-3 32-35 32h-66q-32 0-35-32z" />
+      <path fill="#dfe4f3" d="M208 66h28l-12 128q-3 32-35 32h-20q26-6 29-34z" />
+      <path fill="#2448d8" d="M81 176h145l-2 18q-1 7-3 12H88q-3-5-4-12z" /><path fill="#0000002e" d="M200 176h26l-2 18q-1 7-3 12h-26z" />
+      <ellipse cx="156" cy="66" rx="80" ry="13" fill="#eef0f7" /><ellipse cx="156" cy="67" rx="68" ry="9" fill="#6b3d24" />
+      <g class="wajah">
+        <ellipse cx="128" cy="118" rx="8" ry="11" /><ellipse cx="176" cy="118" rx="8" ry="11" /><circle class="kilap" cx="131" cy="113" r="3.2" /><circle class="kilap" cx="179" cy="113" r="3.2" />
+        <ellipse class="pipi" cx="110" cy="138" rx="10" ry="6" /><ellipse class="pipi" cx="194" cy="138" rx="10" ry="6" />
+        <path class="m m0" d="M139 150q13-14 26 0" /><path class="m m1" d="M141 145h22" /><path class="m m2" d="M139 140q13 12 26 0" /><path class="m m3" d="M136 137q16 26 32 0z" />
+      </g>
     </svg>
     <p><b>Kopi Senja</b> (pelanggan rekaan)</p>
     <p>“Pesanan WhatsApp sering terlewat. Anggaran kami cukup untuk tiga komponen.”</p>
@@ -68,7 +72,7 @@ const komponen = [
     for (let i = 0; i < 28; i++) {
       const k = document.createElement('i');
       k.className = 'kertas-kecil';
-      k.style.background = ['#2563eb', '#d92b2b', '#ffd43b', '#ff9ecd'][i % 4];
+      k.style.background = ['#2448d8', '#d8343a', '#ffcf4a', '#ff9db5'][i % 4];
       k.style.left = `${8 + Math.random() * 84}%`;
       meja.append(k);
       k.animate(

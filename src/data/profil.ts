@@ -38,10 +38,10 @@ export const keahlian = {
 export const pengalaman = {
   contoh: true,
   daftar: [
-    { periode: 'Tahun mulai sampai sekarang', jabatan: 'Solution Engineer', tempat: 'Nama perusahaan', isi: 'Satu kalimat tentang jenis pelanggan, solusi yang ditangani, dan satu hasil yang bisa dibuktikan.' },
-    { periode: 'Tahun mulai sampai selesai', jabatan: 'Jabatan sebelumnya', tempat: 'Nama perusahaan', isi: 'Satu kalimat tentang tanggung jawab yang paling relevan dengan presales.' },
-    { periode: 'Tahun terbit', jabatan: 'Certified Salesforce Administrator', tempat: 'Salesforce', isi: 'Tautan verifikasi sertifikat bisa ditaruh di sini.' },
+    { jabatan: 'Solution Engineer', tempat: 'Perusahaan dan periode menyusul', isi: 'Jenis pelanggan, solusi yang ditangani, dan satu hasil yang bisa dibuktikan akan ditulis di sini.' },
+    { jabatan: 'Pengalaman sebelumnya', tempat: 'Menyusul', isi: 'Tanggung jawab yang paling relevan dengan presales akan ditulis di sini.' },
   ],
+  sertifikasi: ['Certified Salesforce Administrator'],
 };
 
 if (!draf && (keahlian.contoh || pengalaman.contoh)) {

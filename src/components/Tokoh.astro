@@ -1,28 +1,39 @@
 ---
-// Tokoh "masalah pelanggan" untuk tiap skenario.
+// Tokoh "masalah pelanggan". --badan mengatur warna tubuh, --muka warna wajah.
 interface Props { jenis: 'telepon' | 'surat' | 'tanya' }
 const { jenis } = Astro.props;
 ---
-<svg class="tokoh" viewBox="0 0 100 90" aria-hidden="true">
+<svg class="tokoh" viewBox="0 0 240 210" aria-hidden="true">
   {jenis === 'telepon' && <>
-    <path class="badan" d="M22 42h56l10 32q2 9-8 9H20q-10 0-8-9z" />
-    <path class="badan" d="M8 34Q6 10 50 10t42 24q0 8-8 8H74q-7 0-7-8V29H33v5q0 7-7 7H16q-8 0-8-7z" />
-    <path class="muka-t" d="M36 55l8 6-8 6M64 55l-8 6 8 6M44 75q6-6 12 0" />
+    <path class="b" d="M66 88h108l34 92q8 26-18 26H50q-26 0-18-26z" />
+    <path class="s" d="M150 88h24l34 92q8 26-18 26h-30q22-4 16-28z" />
+    <path class="b" d="M10 66Q8 12 120 12t110 54q0 22-20 22h-24q-18 0-18-20V56H72v12q0 20-18 20H30q-20 0-20-22z" />
+    <path class="s" d="M168 56V34q40 6 62 32 0 22-20 22h-24q-18 0-18-20z" />
+    <path class="k" d="M34 52q14-20 50-24" />
+    <g class="wajah"><path class="g" d="M84 124l14 9-14 9M156 124l-14 9 14 9M106 172q14-14 28 0" /><ellipse class="pipi" cx="74" cy="160" rx="10" ry="6" /><ellipse class="pipi" cx="166" cy="160" rx="10" ry="6" /></g>
   </>}
   {jenis === 'surat' && <>
-    <path class="badan" d="M10 22q0-8 8-8h64q8 0 8 8v50q0 8-8 8H18q-8 0-8-8z" />
-    <path class="lipat" d="M12 19l34 25q4 3 8 0l34-25" />
-    <path class="muka-t" d="M36 56v3M64 56v3M43 69q7-6 14 0" />
+    <rect class="b" x="14" y="34" width="212" height="164" rx="22" />
+    <path class="s" d="M196 34h8q22 0 22 22v120q0 22-22 22H60q136-20 136-164z" />
+    <path class="l" d="M22 44l84 62q14 10 28 0l84-62" />
+    <path class="k" d="M30 88v40" />
+    <g class="wajah"><ellipse cx="88" cy="138" rx="8" ry="10" /><ellipse cx="152" cy="138" rx="8" ry="10" /><circle class="kilap" cx="91" cy="134" r="3" /><circle class="kilap" cx="155" cy="134" r="3" /><path class="g" d="M108 164q12-12 24 0M72 120l14-6M168 120l-14-6" /><ellipse class="pipi" cx="70" cy="156" rx="10" ry="6" /><ellipse class="pipi" cx="170" cy="156" rx="10" ry="6" /></g>
   </>}
   {jenis === 'tanya' && <>
-    <path class="badan" d="M10 36Q10 8 50 8t40 28-40 28q-6 0-11-1L22 80l2-22Q10 51 10 36z" />
-    <path class="muka-t" d="M37 32v4M63 32v4M44 48h12M31 23q6-5 11-2M58 19q7 0 10 5" />
+    <path class="b" d="M120 12q108 0 108 78t-108 78q-16 0-30-2l-44 38q-8 6-6-6l6-46Q12 130 12 90q0-78 108-78z" />
+    <path class="s" d="M176 22q52 18 52 68 0 78-108 78-16 0-30-2 104-8 106-76 0-42-20-68z" />
+    <path class="k" d="M34 82q4-32 40-44" />
+    <g class="wajah"><ellipse cx="88" cy="88" rx="8" ry="11" /><ellipse cx="152" cy="88" rx="8" ry="11" /><circle class="kilap" cx="91" cy="83" r="3.2" /><circle class="kilap" cx="155" cy="83" r="3.2" /><path class="g" d="M108 118h24M74 66q10-10 24-6M144 54q14-2 22 10" /><ellipse class="pipi" cx="70" cy="108" rx="10" ry="6" /><ellipse class="pipi" cx="170" cy="108" rx="10" ry="6" /></g>
   </>}
 </svg>
 <style>
-  svg { width: 100%; height: auto; display: block; }
-  path { stroke-linecap: round; stroke-linejoin: round; }
-  .badan { fill: var(--spidol); }
-  .lipat { fill: none; stroke: #ffffff8c; stroke-width: 4; }
-  .muka-t { fill: none; stroke: #fff; stroke-width: 4.5; }
+  svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .b { fill: var(--badan, #fff); }
+  .s { fill: #0000001c; }
+  .k { fill: none; stroke: #ffffff80; stroke-width: 8; stroke-linecap: round; }
+  .l { fill: none; stroke: #00000030; stroke-width: 6; stroke-linecap: round; }
+  .g { fill: none; stroke: var(--muka, var(--tinta)); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .wajah ellipse { fill: var(--muka, var(--tinta)); }
+  .wajah .kilap { fill: var(--badan, #fff); }
+  .wajah .pipi { fill: #ff9db5; }
 </style>

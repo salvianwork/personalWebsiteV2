@@ -1,6 +1,7 @@
 ---
 import Dasar from '../../layouts/Dasar.astro';
 import Diagram from '../../components/Diagram.astro';
+import Spido from '../../components/Spido.astro';
 import Tokoh from '../../components/Tokoh.astro';
 import { skenario, type Skenario } from '../../data/skenario';
 export function getStaticPaths() {
@@ -16,16 +17,19 @@ const akar = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 <Dasar judul={s.judul} ringkas={s.situasi}>
   <article class={`rinci ${s.spidol}`}>
     <header class="pita kepala">
-      <div class="mini"><Tokoh jenis={s.tokoh} /></div>
+      <div>
       <h1>{s.judul}</h1>
       <p class="ucap">“{s.kutipan}”</p>
       <p>{s.situasi}</p>
       <p class="tanda">Rancangan ilustratif, bukan proyek pelanggan.</p>
+      </div>
+      <div class="sosok"><Tokoh jenis={s.tokoh} /></div>
     </header>
     <section class="pita">
       <h2>Rancangan solusi</h2>
       <div class="papan polos"><Diagram kolom={s.kolom} alt={s.alur} /></div>
       <p class="antar">{s.alur}</p>
+      <div class="pemandu"><div class="kecil"><Spido /></div><p class="balon" role="status" data-suara>Ketuk kotak di papan untuk tahu alasannya ada di sana.</p></div>
     </section>
     <section class="pita">
       <h2>Pertanyaan yang menentukan rancangan</h2>

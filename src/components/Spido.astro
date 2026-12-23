@@ -1,37 +1,46 @@
 ---
-// Maskot spidol. Warnanya mengikuti --spidol, matanya mengikuti kursor.
+// Maskot spidol. Warna tutupnya mengikuti --spidol, wajahnya mengikuti kursor.
+// `pose` menentukan lengan kanan: menunjuk ke papan atau melambai.
+interface Props { pose?: 'tunjuk' | 'lambai' }
+const { pose = 'lambai' } = Astro.props;
+const id = `spido-${Math.random().toString(36).slice(2, 8)}`;
 ---
-<svg class="spido" viewBox="0 0 150 190" aria-hidden="true">
-  <g class="kaki-spido"><path d="M58 158v18q0 6-10 6M92 158v18q0 6 10 6" /></g>
-  <path class="tangan kiri" d="M42 108Q18 112 14 134" />
-  <path class="tangan kanan" d="M108 104Q132 98 136 72" />
-  <path class="isi" d="M42 62h66v86q0 14-14 14H56q-14 0-14-14z" />
-  <path class="teduh" d="M96 62h12v86q0 14-14 14h-8q10-2 10-14z" />
-  <path class="tutup" d="M50 62V30q0-8 8-8h6l4-12q7-6 14 0l4 12h6q8 0 8 8v32z" />
-  <path class="kilau" d="M59 34v18" />
-  <path class="sabuk" d="M42 62h66v8H42z" />
-  <g class="mata">
-    <circle cx="61" cy="96" r="11" /><circle cx="89" cy="96" r="11" />
-    <g class="pupil"><circle cx="61" cy="96" r="5.5" /><circle cx="89" cy="96" r="5.5" /></g>
+<svg class="spido" viewBox="0 0 220 300" aria-hidden="true">
+  <defs><clipPath id={id}><path d="M60 92h100v130q0 26-26 26H86q-26 0-26-26z" /></clipPath></defs>
+  <ellipse cx="112" cy="288" rx="66" ry="8" fill="#0000001f" />
+  <path class="tinta" d="M90 246v32M130 246v32" />
+  <path class="sepatu" d="M66 288q0-15 17-15h14v15zM154 288q0-15-17-15h-14v15z" />
+  <path class="tinta" d="M62 160Q34 168 30 198" /><circle class="tangan" cx="30" cy="201" r="9" />
+  {pose === 'tunjuk'
+    ? <g class="lengan"><path class="tinta" d="M158 156Q184 154 200 132" /><circle class="tangan" cx="202" cy="129" r="9" /><path class="tinta tipis" d="M203 128l8-14" /></g>
+    : <g class="lengan"><path class="tinta" d="M158 156Q190 148 194 108" /><circle class="tangan" cx="194" cy="103" r="9" /></g>}
+  <g clip-path={`url(#${id})`}>
+    <path fill="#fff" d="M60 92h100v156H60z" />
+    <path fill="#dfe4f3" d="M140 92h20v156h-34q14-6 14-26z" />
+    <path class="warna" d="M60 224h100v24H60z" /><path fill="#0000002e" d="M140 224h20v24h-34q12-6 14-24z" />
   </g>
-  <path class="pipi" d="M48 113h9M93 113h9" />
-  <path class="mulut" d="M67 114q8 10 16 0" />
+  <path class="warna" d="M82 12q0-8 8-8h40q8 0 8 8v18H82z" /><path fill="#00000026" d="M124 4h6q8 0 8 8v18h-14z" />
+  <path class="warna" d="M54 46q0-20 20-20h72q20 0 20 20v52q0 6-6 6H60q-6 0-6-6z" />
+  <path fill="#00000026" d="M142 26h4q20 0 20 20v52q0 6-6 6h-18z" />
+  <path fill="#ffffff66" d="M66 48q0-10 8-10 6 0 6 8v36q0 6-7 6t-7-6z" />
+  <g class="wajah">
+    <ellipse cx="91" cy="148" rx="8.5" ry="11.5" /><ellipse cx="127" cy="148" rx="8.5" ry="11.5" />
+    <circle class="kilap" cx="94" cy="143" r="3.4" /><circle class="kilap" cx="130" cy="143" r="3.4" />
+    <ellipse class="pipi" cx="77" cy="168" rx="9" ry="6" /><ellipse class="pipi" cx="141" cy="168" rx="9" ry="6" />
+    <path class="mulut" d="M98 165q11 5 22 0-1 17-11 17t-11-17z" /><path fill="#ff8a9b" d="M102 177q7-5 14 0-3 5-7 5t-7-5z" />
+  </g>
 </svg>
 <style>
   svg { width: 100%; height: auto; display: block; overflow: visible; }
-  path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-  .kaki-spido path, .tangan { stroke: var(--tinta); stroke-width: 6; }
-  .isi { fill: #fff; }
-  .teduh { fill: #dfe3ea; }
-  .tutup, .sabuk { fill: var(--spidol); transition: fill 0.3s; }
-  .kilau { stroke: #fff; stroke-width: 5; opacity: 0.55; }
-  .mata > circle { fill: #fff; stroke: var(--tinta); stroke-width: 3; }
-  .pupil circle { fill: var(--tinta); }
-  .pipi { stroke: #ff8fb4; stroke-width: 7; }
-  .mulut { stroke: var(--tinta); stroke-width: 4; }
-  .kanan { transform-origin: 108px 104px; }
+  .tinta { fill: none; stroke: var(--tinta); stroke-width: 9; stroke-linecap: round; }
+  .tipis { stroke-width: 7; }
+  .tangan, .sepatu, .wajah ellipse, .mulut { fill: var(--tinta); }
+  .warna { fill: var(--spidol); transition: fill 0.3s; }
+  .wajah .kilap { fill: #fff; }
+  .wajah .pipi { fill: #ffb0c4; }
+  .lengan { transform-origin: 158px 156px; }
   @media (prefers-reduced-motion: no-preference) {
-    .kanan { animation: lambai 1s ease-in-out 3 alternate; }
-    @keyframes lambai { to { transform: rotate(14deg); } }
+    .lengan { animation: lambai 0.9s ease-in-out 4 alternate; }
+    @keyframes lambai { to { transform: rotate(9deg); } }
   }
 </style>

@@ -52,12 +52,13 @@ const bentuk = [
   { kelas: 'tegak', ...susun(true) },
 ];
 ---
-<div class="diagram" role="img" aria-label={alt}>
+<div class="diagram" role="group" aria-label={alt}>
   {bentuk.map((b) => (
-    <svg class={b.kelas} viewBox={`0 0 ${b.W} ${f(b.H)}`} aria-hidden="true">
+    <svg class={b.kelas} viewBox={`0 0 ${b.W} ${f(b.H)}`}>
       {b.panah.map((d) => <path class="garis" d={d} pathLength="1" />)}
       {b.pos.map((k) => (
-        <g class:list={{ inti: k.inti }}>
+        <g class:list={['kotak', { inti: k.inti }]} role="button" tabindex="0" aria-label={`Jelaskan ${k.teks.join(' ')}`} data-arti={k.arti}>
+          <rect class="alas" x={k.x} y={k.y} width={b.w} height={b.h} rx="6" />
           <path class="garis" d={kotakPath(k.x, k.y, b.w, b.h)} pathLength="1" />
           {k.teks.map((t, i) => (
             <text x={k.x + b.w / 2} y={k.y + b.h / 2 + (i - (k.teks.length - 1) / 2) * b.font * 1.15} font-size={b.font}>{t}</text>
@@ -67,6 +68,21 @@ const bentuk = [
     </svg>
   ))}
 </div>
+<script>
+  // Mengetuk kotak memunculkan penjelasannya di elemen [data-suara] terdekat.
+  document.querySelectorAll<SVGGElement>('.kotak').forEach((k) => {
+    const jelaskan = () => {
+      document.querySelectorAll('.kotak.pilih').forEach((x) => x.classList.remove('pilih'));
+      k.classList.add('pilih');
+      const suara = document.querySelector<HTMLElement>('[data-suara]');
+      if (suara) suara.textContent = k.dataset.arti!;
+    };
+    k.addEventListener('click', jelaskan);
+    k.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jelaskan(); }
+    });
+  });
+</script>
 <style>
   .diagram { container-type: inline-size; }
   svg { display: block; width: 100%; height: auto; }
@@ -74,6 +90,11 @@ const bentuk = [
   @container (max-width: 560px) { .datar { display: none; } .tegak { display: block; } }
   .garis { fill: none; stroke: var(--spidol); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
   text { font-family: var(--tulis); font-weight: 600; fill: var(--tinta); text-anchor: middle; dominant-baseline: central; }
+  .kotak { cursor: pointer; outline: none; }
+  .alas { fill: #fff; transition: fill 0.2s; }
+  .kotak:hover .alas, .kotak.pilih .alas { fill: color-mix(in srgb, var(--spidol) 14%, #fff); }
+  .kotak.pilih .garis, .kotak:focus-visible .garis { stroke-width: 4.5; }
+  .kotak.inti.pilih .garis, .kotak.inti:focus-visible .garis { stroke: var(--tinta); }
   .inti .garis { fill: var(--spidol); }
   .inti text { fill: #fff; }
 </style>

@@ -8,8 +8,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@fontsource-variable/fredoka": "^5.3.1",
-    "@fontsource-variable/nunito": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@fontsource-variable/shantell-sans": "^5.3.1",
     "astro": "^7.5.3"
   }

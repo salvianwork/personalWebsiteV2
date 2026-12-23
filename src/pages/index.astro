@@ -18,29 +18,20 @@ const langkah = [
 <Dasar>
   <section class="pita muka">
     <div class="sapa">
-      <p class="siapa"><b>{profil.nama}</b> {profil.peran}</p>
       <h1>{profil.judul}</h1>
       <p>{profil.intro}</p>
       <div class="jalur">
         <a class="tombol" href="#skenario">Lihat skenario</a>
         <a class="tombol sepi" href="#kontak">Hubungi saya</a>
       </div>
-      <div class="pemandu">
-        <button type="button" id="spido" aria-label="Sapa Spido, si spidol"><Spido /></button>
-        <p class="balon" role="status">Hai, saya Spido! Ambil satu spidol di papan, nanti saya gambarkan solusinya.</p>
-      </div>
     </div>
     <div class="alat">
       <div class="papan">
         {skenario.map((s) => (
-          <article class={`lembar ${s.spidol}`} data-untuk={s.slug}>
-            <div class="keluhan"><div class="mini"><Tokoh jenis={s.tokoh} /></div><h2>“{s.kutipan}”</h2></div>
+          <article class={`lembar ${s.spidol}`}>
+            <header><div class="ikon"><Tokoh jenis={s.tokoh} /></div><h2>“{s.kutipan}”</h2></header>
             <Diagram kolom={s.kolom} alt={s.alur} />
-            <div class="catatan">
-              <h3>Yang saya tanyakan dulu</h3>
-              <ul>{s.tanya.map((t) => <li>{t.q}</li>)}</ul>
-              <a href={`${akar}skenario/${s.slug}/`}>Lihat rancangan lengkap</a>
-            </div>
+            <a href={`${akar}skenario/${s.slug}/`}>Lihat rancangan lengkap</a>
           </article>
         ))}
       </div>
@@ -54,19 +45,30 @@ const langkah = [
         ))}
       </fieldset>
     </div>
+    <div class="pemandu">
+      <p class="balon" role="status" data-suara>Hai, saya Spido. Ketuk kotak mana saja di papan, nanti saya jelaskan gunanya.</p>
+      <button type="button" id="spido" aria-label="Sapa Spido, si spidol"><Spido pose="tunjuk" /></button>
+    </div>
+    <svg class="tanaman" viewBox="0 0 150 260" aria-hidden="true">
+      <path fill="#1f7a5a" d="M74 176Q20 150 14 84q48 14 60 92zM78 176q-8-88 34-134 24 64-34 134zM80 178q14-52 60-62 0 50-60 62z" />
+      <path fill="#2f9a73" d="M74 176Q44 124 14 84q48 14 60 92zM78 176q8-76 34-134 24 64-34 134zM80 178q24-36 60-62 0 50-60 62z" />
+      <path fill="#fff" d="M38 172h80l-10 74q-2 10-12 10H60q-10 0-12-10z" /><path fill="#dfe4f3" d="M96 172h22l-10 74q-2 10-12 10H84q8-2 9-12z" />
+    </svg>
   </section>
 
   <section class="pita" id="skenario">
-    <h2>Tiga masalah, dari pertanyaan sampai ukuran keberhasilan</h2>
-    <p class="antar">Ini rancangan ilustratif, bukan proyek pelanggan. Tujuannya menunjukkan cara berpikir tanpa membuka data siapa pun.</p>
+    <div class="pengantar">
+      <h2>Tiga masalah yang sering datang ke meja presales</h2>
+      <p>Setiap rancangan berisi pertanyaan awal, pilihan yang ditimbang, uji coba, dan ukuran keberhasilan. Semuanya ilustratif, bukan proyek pelanggan.</p>
+    </div>
     <ul class="kisi">
       {skenario.map((s) => (
-        <li class={`kartu ${s.spidol}`}>
+        <li class={s.spidol}>
           <a href={`${akar}skenario/${s.slug}/`}>
-            <div class="gambar"><Tokoh jenis={s.tokoh} /></div>
             <h3>{s.judul}</h3>
             <p>Diukur dari {s.ukuran.map((u) => u.nama.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ', dan $1')}.</p>
-            <span class="buka">Buka rancangan</span>
+            <span class="buka">Buka rancangan <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 8h19M15 2l6 6-6 6" /></svg></span>
+            <div class="sosok"><Tokoh jenis={s.tokoh} /></div>
           </a>
         </li>
       ))}
@@ -74,37 +76,52 @@ const langkah = [
   </section>
 
   <section class="pita coba" id="coba">
-    <h2>Giliran Anda jadi solution architect</h2>
+    <div class="pengantar">
+      <h2>Giliran Anda jadi solution architect</h2>
+      <p>Satu pelanggan, anggaran terbatas, enam pilihan. Mana tiga yang Anda tempel?</p>
+    </div>
     <Rakit />
   </section>
 
   <section class="pita proses" id="cara-kerja">
     <h2>Setiap tahap meninggalkan sesuatu yang bisa dipakai</h2>
-    <ol>
-      {langkah.map((l) => (
-        <li><h3>{l.nama}</h3><p>{l.isi}</p><p class="kertas">{l.hasil}</p></li>
-      ))}
-    </ol>
+    <div class="jalan">
+      <svg viewBox="0 0 1240 90" preserveAspectRatio="none" aria-hidden="true"><path d="M10 45Q134 -5 258 45T506 45T754 45T1002 45T1240 40" /></svg>
+      <ol>
+        {langkah.map((l) => (
+          <li><h3>{l.nama}</h3><p>{l.isi}</p><p class="catat">{l.hasil}</p></li>
+        ))}
+      </ol>
+    </div>
   </section>
 
-  <section class="pita" id="keahlian">
-    <h2>Keahlian</h2>
-    {keahlian.contoh && <p class="tanda">Bagian ini masih contoh dan perlu disesuaikan.</p>}
-    <dl class="ahli">
-      {keahlian.kelompok.map((k) => (
-        <div><dt>{k.nama}</dt>{k.isi.map((x) => <dd>{x}</dd>)}</div>
-      ))}
-    </dl>
-  </section>
-
-  <section class="pita" id="pengalaman">
-    <h2>Pengalaman</h2>
-    {pengalaman.contoh && <p class="tanda">Jabatan saat ini dan sertifikasi berasal dari judul profil LinkedIn. Perusahaan, tahun, dan ceritanya belum diisi.</p>}
-    <ul class="riwayat">
-      {pengalaman.daftar.map((p) => (
-        <li><p>{p.periode}</p><div><h3>{p.jabatan}</h3><p>{p.tempat}</p></div><p>{p.isi}</p></li>
-      ))}
-    </ul>
+  <section class="pita tentang" id="tentang">
+    <div class="gantungan">
+      <div class="tali"></div>
+      <div class="kartunama">
+        <div class="foto"><Spido /></div>
+        <p class="nm">{profil.nama}</p>
+        <p>{profil.peran}</p>
+        {pengalaman.sertifikasi.map((x) => (
+          <p class="serti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{x}</p>
+        ))}
+      </div>
+    </div>
+    <div class="isi-tentang">
+      <h2>Tentang saya</h2>
+      {(keahlian.contoh || pengalaman.contoh) && <p class="tanda">Jabatan dan sertifikasi berasal dari LinkedIn. Daftar keahlian masih contoh, dan riwayat kerja menyusul.</p>}
+      <dl class="ahli">
+        {keahlian.kelompok.map((k) => (
+          <div><dt>{k.nama}</dt><dd>{k.isi.join(', ')}</dd></div>
+        ))}
+      </dl>
+      <h3 class="sub">Pengalaman</h3>
+      <ul class="riwayat">
+        {pengalaman.daftar.map((p) => (
+          <li><h4>{p.jabatan}</h4><p class="tempat">{p.tempat}</p><p>{p.isi}</p></li>
+        ))}
+      </ul>
+    </div>
   </section>
 </Dasar>
 <script>
@@ -112,12 +129,12 @@ const langkah = [
     'Pertanyaan yang baik lebih hemat daripada fitur tambahan.',
     'Rahasia demo: tampilkan pekerjaan pelanggan, bukan semua menu.',
     'Kalau diagramnya butuh lima lembar, masalahnya belum jelas.',
-    'Geli! Coba juga tantangan di bawah papan.',
+    'Sudah coba tantangan merakit solusi di bawah? Pelanggannya secangkir kopi.',
   ];
   const komentar: Record<string, string> = {
-    'prospek-tercecer': 'Biru untuk prospek yang tercecer. Dikumpulkan dulu, ya!',
-    'kanal-terpisah': 'Merah untuk kanal yang belum saling kenal.',
-    'pertanyaan-berulang': 'Hitam untuk pertanyaan yang itu-itu lagi.',
+    'prospek-tercecer': 'Biru untuk prospek yang tercecer. Mulai dari kotak yang berwarna, itu intinya.',
+    'kanal-terpisah': 'Merah untuk kanal yang belum saling kenal. Ketuk kotaknya satu per satu.',
+    'pertanyaan-berulang': 'Hitam untuk pertanyaan yang itu-itu lagi. Perhatikan jalur ke manusianya.',
   };
   const balon = document.querySelector<HTMLElement>('.balon')!;
   const spido = document.querySelector<HTMLButtonElement>('#spido')!;
@@ -129,14 +146,9 @@ const langkah = [
     }
   });
   document.querySelectorAll<HTMLInputElement>('.baki input').forEach((r) =>
-    r.addEventListener('change', () => { balon.textContent = komentar[r.id.replace('pilih-', '')]; })
+    r.addEventListener('change', () => {
+      document.querySelectorAll('.kotak.pilih').forEach((x) => x.classList.remove('pilih'));
+      balon.textContent = komentar[r.id.replace('pilih-', '')];
+    })
   );
-  const pupil = [...document.querySelectorAll<SVGGElement>('.pupil')];
-  addEventListener('pointermove', (e) => {
-    for (const p of pupil) {
-      const k = p.ownerSVGElement!.getBoundingClientRect();
-      const sudut = Math.atan2(e.clientY - (k.top + k.height / 2), e.clientX - (k.left + k.width / 2));
-      p.setAttribute('transform', `translate(${Math.cos(sudut) * 4} ${Math.sin(sudut) * 4})`);
-    }
-  }, { passive: true });
 </script>
