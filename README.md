@@ -1,6 +1,6 @@
 # Personal Website V2
 
-Portofolio presales solution architect: tema cetak biru arsitek dengan diagram solusi yang bisa ditelusuri, latihan merancang, dan tiga skenario. Dibuat dengan Astro, hasilnya HTML statis.
+Portofolio presales solution architect: kartu bento yang saling terhubung dengan diagram solusi yang bisa ditelusuri, latihan merancang, dan tiga skenario. Dibuat dengan Astro, hasilnya HTML statis.
 
 ```sh
 npm install

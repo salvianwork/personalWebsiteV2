@@ -63,7 +63,7 @@ const bentuk = mini ? [susun(false)] : [susun(false), susun(true)];
       {b.pos.flat().map((k) => (
         <g class:list={['kotak', { inti: k.inti }]} data-i={k.i} data-arti={k.arti} data-nama={k.teks.join(' ')}
           {...(mini ? {} : { role: 'button', tabindex: '0', 'aria-label': k.teks.join(' ') })}>
-          <rect x={k.x} y={k.y} width={b.w} height={b.h} rx="3" />
+          <rect x={k.x} y={k.y} width={b.w} height={b.h} rx={mini ? 16 : 12} />
           {mini
             ? <svg x={k.x + b.w / 2 - 19} y={k.y + b.h / 2 - 19} width="38" height="38" viewBox="0 0 24 24"><path class="ikon" d={ikon[k.jenis]} /></svg>
             : b.tegak
@@ -83,25 +83,26 @@ const bentuk = mini ? [susun(false)] : [susun(false), susun(true)];
   .kotak svg { width: auto; }
   .tegak { display: none; max-width: 440px; margin-inline: auto; }
   @container (max-width: 600px) { .diagram:not(.mini) .datar { display: none; } .tegak { display: block; } .mini .datar { display: block; } }
-  text { font-family: var(--teks); font-weight: 600; fill: #fff; text-anchor: middle; dominant-baseline: central; }
+  /* Warna dapat diganti dari luar lewat --d-*. */
+  text { font-family: var(--teks); font-weight: 600; fill: var(--d-teks, #fff); text-anchor: middle; dominant-baseline: central; }
   .kiri { text-anchor: start; }
-  .ukur path { fill: none; stroke: #ffffff70; }
-  .ukur text { font-size: 14px; font-weight: 500; fill: #c9d6f5; }
-  .sambung path { fill: none; stroke: #9db4e8; stroke-width: 1.5; transition: stroke 0.2s; }
-  .sambung .ujung { fill: #9db4e8; stroke: none; transition: fill 0.2s; }
+  .ukur path { fill: none; stroke: #ffffff40; }
+  .ukur text { font-size: 14px; font-weight: 500; fill: #c3bcdb; }
+  .sambung path { fill: none; stroke: var(--d-garis, #8f86b3); stroke-width: 1.8; transition: stroke 0.2s; }
+  .sambung .ujung { fill: var(--d-garis, #8f86b3); stroke: none; transition: fill 0.2s; }
   .kotak { cursor: pointer; outline: none; }
-  rect { fill: var(--biru); stroke: #dbe5ff; stroke-width: 1.5; transition: fill 0.2s, stroke 0.2s; }
-  .ikon { fill: none; stroke: #c9d6f5; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .inti rect { fill: #fff; stroke: #fff; }
-  .inti text { fill: var(--biru); }
-  .inti .ikon { stroke: var(--biru); }
-  .kotak:hover rect { fill: #24478f; }
-  .kotak.inti:hover rect { fill: #dbe5ff; }
-  .kotak:focus-visible rect { stroke-width: 4; }
-  .kotak.pilih rect { stroke: var(--merah); stroke-width: 3; }
-  .sambung.nyala path { stroke: var(--merah); stroke-width: 2.6; }
-  .sambung.nyala .ujung { fill: var(--merah); stroke: none; }
+  rect { fill: var(--d-isi, #352d54); stroke: transparent; stroke-width: 3; transition: fill 0.2s, stroke 0.2s; }
+  .ikon { fill: none; stroke: var(--d-ikon, #c9bfff); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .inti rect { fill: var(--koral); }
+  .inti text { fill: var(--tinta); }
+  .inti .ikon { stroke: var(--tinta); }
+  .kotak:hover rect { fill: #463c6d; }
+  .kotak.inti:hover rect { fill: #ff9785; }
+  .kotak:focus-visible rect { stroke: #fff; }
+  .kotak.pilih rect { stroke: #fff; }
+  .sambung.nyala path { stroke: var(--koral); stroke-width: 2.8; }
+  .sambung.nyala .ujung { fill: var(--koral); stroke: none; }
   .mini .kotak { cursor: inherit; }
-  .mini rect { stroke-width: 3; }
+  .mini .kotak:not(.inti):hover rect { fill: var(--d-isi); }
   .mini .sambung path:not(.ujung) { stroke-width: 3; }
 </style>

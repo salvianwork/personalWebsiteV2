@@ -27,10 +27,10 @@ const id = `spido-${Math.random().toString(36).slice(2, 8)}`;
 </svg>
 <style>
   svg { width: 100%; height: auto; display: block; overflow: visible; }
-  .tinta { fill: none; stroke: #c9d6f5; stroke-width: 9; stroke-linecap: round; }
-  .tangan, .sepatu { fill: #c9d6f5; }
+  .tinta { fill: none; stroke: var(--anggota, #c9bfff); stroke-width: 9; stroke-linecap: round; }
+  .tangan, .sepatu { fill: var(--anggota, #c9bfff); }
   .wajah ellipse, .mulut { fill: var(--tinta); }
-  .warna { fill: var(--merah); }
+  .warna { fill: var(--koral); }
   .wajah .kilap { fill: #fff; }
   .wajah .pipi { fill: #ffb0c4; }
   .lengan { transform-origin: 158px 156px; }

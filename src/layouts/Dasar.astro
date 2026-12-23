@@ -17,33 +17,35 @@ const akar = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
     <meta property="og:title" content={title} />
     <meta property="og:description" content={ringkas} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#12306b" />
+    <meta name="theme-color" content="#f1f0ed" />
     {draf && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href={`${akar}favicon.svg`} />
   </head>
   <body>
     <a class="lompat" href="#isi">Langsung ke isi</a>
-    <header class="atas pita biru">
+    <header class="atas">
       <a class="nama" href={akar}>{profil.nama}</a>
       <nav aria-label="Utama">
         <a href={`${akar}#skenario`}>Skenario</a>
-        <a href={`${akar}#coba`}>Tantangan</a>
+        <a href={`${akar}#coba`}>Latihan</a>
         <a href={`${akar}#cara-kerja`}>Cara kerja</a>
         <a href={`${akar}#tentang`}>Tentang</a>
         <a href={`${akar}#kontak`}>Kontak</a>
       </nav>
     </header>
     <main id="isi"><slot /></main>
-    <footer id="kontak" class="pita biru kontak">
+    <footer id="kontak" class="kotak-besar kontak">
+      <div>
         <h2>Punya masalah yang belum jelas bentuknya?</h2>
         <p>Ceritakan apa yang sedang macet. Obrolan pertama biasanya cukup untuk menggambar petanya.</p>
-        <div class="jalur">
-          {kontak.email && <a class="tombol" href={`mailto:${kontak.email}`}>{kontak.email}</a>}
-          {kontak.linkedin && <a class="tombol" href={kontak.linkedin} rel="me">Hubungi lewat LinkedIn</a>}
-          {kontak.cv && <a class="tombol sepi" href={kontak.cv}>Unduh CV</a>}
-          {draf && !kontak.email && !kontak.linkedin && <p>Email dan LinkedIn akan tampil di sini setelah diisi.</p>}
-        </div>
-        <p class="kaki">{profil.nama}, {profil.peran}{draf && '. Situs ini masih draf.'}</p>
+      </div>
+      <div class="jalur">
+        {kontak.email && <a class="tombol" href={`mailto:${kontak.email}`}>{kontak.email}</a>}
+        {kontak.linkedin && <a class="tombol" href={kontak.linkedin} rel="me">Hubungi lewat LinkedIn</a>}
+        {kontak.cv && <a class="tombol sepi" href={kontak.cv}>Unduh CV</a>}
+        {draf && !kontak.email && !kontak.linkedin && <p>Email dan LinkedIn akan tampil di sini setelah diisi.</p>}
+      </div>
+      <p class="kaki">{profil.nama}, {profil.peran}{draf && '. Situs ini masih draf.'}</p>
     </footer>
   </body>
 </html>

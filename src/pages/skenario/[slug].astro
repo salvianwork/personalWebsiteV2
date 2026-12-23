@@ -5,55 +5,56 @@ import { skenario, type Skenario } from '../../data/skenario';
 export function getStaticPaths() {
   return skenario.map((s, i) => ({
     params: { slug: s.slug },
-    props: { s, lanjut: skenario[(i + 1) % skenario.length] },
+    props: { s, nomor: i + 1, lanjut: skenario[(i + 1) % skenario.length] },
   }));
 }
-interface Props { s: Skenario; lanjut: Skenario }
-const { s, lanjut } = Astro.props;
+interface Props { s: Skenario; nomor: number; lanjut: Skenario }
+const { s, nomor, lanjut } = Astro.props;
 const akar = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 ---
 <Dasar judul={s.judul} ringkas={s.situasi}>
-  <article class="rinci">
-    <header class="pita biru muka">
-      <div class="sapa">
-        <h1>{s.judul}</h1>
-        <div>
-          <p class="ucap">“{s.kutipan}”</p>
-          <p>{s.situasi}</p>
-          <p class="kecil">Rancangan ilustratif, bukan proyek pelanggan.</p>
-        </div>
-      </div>
-      <div class="kertas"><Lembar s={s} /><p class="alur">{s.alur}</p></div>
+  <article class="bento rinci">
+    <header class={`kartu profil ke-kanan warna-${nomor}`}>
+      <h1>{s.judul}</h1>
+      <p>{s.situasi}</p>
+      <p class="tanda">Rancangan ilustratif, bukan proyek pelanggan.</p>
     </header>
-    <section class="pita bagi">
-      <h2>Pertanyaan yang menentukan rancangan</h2>
-      <dl class="baris">
-        {s.tanya.map((t) => <div><dt>{t.q}</dt><dd>{t.alasan}</dd></div>)}
-      </dl>
-    </section>
-    <section class="pita bagi">
-      <h2>Pilihan yang ditimbang</h2>
-      <div class="timbang">
-        {s.keputusan.map((k) => (
-          <div>
-            <h3>{k.pilihan}</h3>
-            <p><b>Untung</b> {k.untung}</p>
-            <p><b>Risiko</b> {k.risiko}</p>
-          </div>
-        ))}
+    <section class="kartu utama ke-bawah" aria-label="Diagram solusi interaktif">
+      <div class="halaman tampil">
+        <p class="keluhan">“{s.kutipan}”</p>
+        <Lembar s={s} />
       </div>
     </section>
-    <section class="pita bagi">
+    <section class="kartu alur"><h2>Cara kerjanya</h2><p>{s.alur}</p></section>
+    <section class="kartu tanya">
+      <h2>Pertanyaan yang menentukan rancangan</h2>
+      <dl>{s.tanya.map((t) => <div><dt>{t.q}</dt><dd>{t.alasan}</dd></div>)}</dl>
+    </section>
+    <div class="judul-baris"><h2>Pilihan yang ditimbang</h2></div>
+    {s.keputusan.map((k) => (
+      <section class="kartu pilihan">
+        <h3>{k.pilihan}</h3>
+        <p><b>Untung</b>{k.untung}</p>
+        <p><b>Risiko</b>{k.risiko}</p>
+      </section>
+    ))}
+    <section class="kartu paruh">
       <h2>Rencana uji coba</h2>
-      <ul class="baris poin">{s.poc.map((p) => <li>{p}</li>)}</ul>
+      <ul>{s.poc.map((p) => <li>{p}</li>)}</ul>
     </section>
-    <section class="pita bagi">
+    <section class="kartu paruh">
       <h2>Ukuran keberhasilan</h2>
-      <dl class="baris">{s.ukuran.map((u) => <div><dt>{u.nama}</dt><dd>{u.arti}</dd></div>)}</dl>
+      <dl>{s.ukuran.map((u) => <div><dt>{u.nama}</dt><dd>{u.arti}</dd></div>)}</dl>
     </section>
-    <nav class="pita lanjut" aria-label="Skenario lain">
-      <a href={`${akar}skenario/${lanjut.slug}/`}><span>Rancangan berikutnya</span>{lanjut.judul}</a>
-      <a href={`${akar}#skenario`}>Semua skenario</a>
+    <nav class="lanjut" aria-label="Skenario lain">
+      <a class={`kartu studi warna-${(nomor % 3) + 1}`} href={`${akar}skenario/${lanjut.slug}/`}>
+        <p>Rancangan berikutnya</p><h3>{lanjut.judul}</h3>
+        <span class="panah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></span>
+      </a>
+      <a class="kartu studi" href={`${akar}#skenario`}>
+        <h3>Semua rancangan</h3>
+        <span class="panah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></span>
+      </a>
     </nav>
   </article>
 </Dasar>

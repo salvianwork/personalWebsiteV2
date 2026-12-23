@@ -3,6 +3,7 @@ import Dasar from '../layouts/Dasar.astro';
 import Diagram from '../components/Diagram.astro';
 import Lembar from '../components/Lembar.astro';
 import Rakit from '../components/Rakit.astro';
+import Spido from '../components/Spido.astro';
 import { keahlian, pengalaman, profil } from '../data/profil';
 import { skenario } from '../data/skenario';
 const akar = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
@@ -15,18 +16,21 @@ const langkah = [
 ];
 ---
 <Dasar>
-  <section class="pita biru muka">
-    <div class="sapa">
+  <div class="bento">
+    <section class="kartu profil ke-kanan">
+      <header>
+        <div class="avatar"><Spido /></div>
+        <p><b>{profil.nama}</b>{profil.peran}</p>
+      </header>
       <h1>{profil.judul}</h1>
-      <div>
-        <p>{profil.intro}</p>
-        <div class="jalur">
-          <a class="tombol" href="#skenario">Lihat skenario</a>
-          <a class="tombol sepi" href="#kontak">Hubungi saya</a>
-        </div>
+      <p>{profil.intro}</p>
+      <div class="jalur">
+        <a class="tombol" href="#skenario">Lihat skenario</a>
+        <a class="tombol sepi" href="#kontak">Hubungi saya</a>
       </div>
-    </div>
-    <div class="kertas">
+    </section>
+
+    <section class="kartu utama" aria-label="Diagram solusi interaktif">
       <fieldset class="tab">
         <legend class="sembunyi">Pilih masalah pelanggan</legend>
         {skenario.map((s, i) => (
@@ -38,80 +42,60 @@ const langkah = [
       </fieldset>
       {skenario.map((s) => (
         <div class="halaman">
+          <p class="keluhan">“{s.kutipan}”</p>
           <Lembar s={s} />
-          <dl class="kop">
-            <div><dt>Masalah</dt><dd>{s.kutipan}</dd></div>
-            <div><dt>Status</dt><dd>Rancangan ilustratif</dd></div>
-            <div><dt>Perancang</dt><dd>{profil.nama}</dd></div>
-            <a href={`${akar}skenario/${s.slug}/`}>Buka rancangan lengkap</a>
-          </dl>
         </div>
       ))}
-    </div>
-  </section>
+    </section>
 
-  <section class="pita" id="skenario">
-    <div class="pengantar">
-      <h2>Tiga masalah yang sering datang ke meja presales</h2>
-      <p>Setiap rancangan berisi pertanyaan awal, pilihan yang ditimbang, uji coba, dan ukuran keberhasilan. Semuanya ilustratif, bukan proyek pelanggan.</p>
-    </div>
-    <ul class="kisi">
-      {skenario.map((s) => (
-        <li>
-          <a href={`${akar}skenario/${s.slug}/`}>
-            <div class="cuplik"><Diagram kolom={s.kolom} lapis={s.lapis} label="" mini /></div>
-            <h3>{s.judul}</h3>
-            <p>Diukur dari {s.ukuran.map((u) => u.nama.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ', dan $1')}.</p>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
+    {pengalaman.sertifikasi.map((x) => (
+      <section class="kartu serti">
+        <svg viewBox="0 0 64 76" aria-hidden="true"><path d="M20 44l-6 28 18-9 18 9-6-28" fill="#ff7d68" /><circle cx="32" cy="28" r="26" fill="#1c1730" /><circle cx="32" cy="28" r="20" fill="none" stroke="#c9bfff" stroke-width="1.6" /><path d="M23 28.5l6.5 6.5L42 22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <div><h2>{x}</h2><p>Sertifikasi</p></div>
+      </section>
+    ))}
 
-  <section class="pita kisi-halus" id="coba">
-    <div class="pengantar">
+    <div class="judul-baris" id="skenario">
+      <h2>Studi rancangan</h2>
+      <p>Ilustratif, bukan proyek pelanggan.</p>
+    </div>
+    {skenario.map((s, i) => (
+      <a class={`kartu studi warna-${i + 1}`} href={`${akar}skenario/${s.slug}/`}>
+        <Diagram kolom={s.kolom} lapis={s.lapis} label="" mini />
+        <h3>{s.judul}</h3>
+        <p>Diukur dari {s.ukuran.map((u) => u.nama.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ', dan $1')}.</p>
+        <span class="panah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></span>
+      </a>
+    ))}
+
+    <section class="kartu latihan ke-kanan" id="coba">
       <h2>Coba rancang dengan anggaran terbatas</h2>
-      <p>Presales yang baik tahu apa yang tidak perlu dijual. Pilih tiga dari enam komponen berikut.</p>
-    </div>
-    <Rakit />
-  </section>
+      <Rakit />
+    </section>
 
-  <section class="pita" id="cara-kerja">
-    <h2>Setiap tahap meninggalkan dokumen yang bisa dipakai</h2>
-    <ol class="tahap">
-      {langkah.map((l) => (
-        <li>
-          <h3>{l.nama}</h3>
-          <p>{l.isi}</p>
-          <p class="berkas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8.5L19 7v14.5H6zM14 3v5h5M9 13h7M9 17h5" /></svg>{l.hasil}</p>
-        </li>
+    <section class="kartu tahap" id="cara-kerja">
+      <h2>Cara kerja</h2>
+      {langkah.map((l, i) => (
+        <details name="tahap" open={i === 0}>
+          <summary>{l.nama}</summary>
+          <div><p>{l.isi}</p><p class="berkas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8.5L19 7v14.5H6zM14 3v5h5M9 13h7M9 17h5" /></svg>{l.hasil}</p></div>
+        </details>
       ))}
-    </ol>
-  </section>
+    </section>
 
-  <section class="pita tentang" id="tentang">
-    <div>
-      <h2>Tentang saya</h2>
-      <dl class="data">
-        <div><dt>Nama</dt><dd>{profil.nama}</dd></div>
-        <div><dt>Jabatan</dt><dd>{profil.peran}</dd></div>
-        <div><dt>Sertifikasi</dt><dd>{pengalaman.sertifikasi.join(', ')}</dd></div>
+    <section class="kartu ahli" id="tentang">
+      <h2>Keahlian</h2>
+      {keahlian.contoh && <p class="tanda">Daftar ini masih contoh.</p>}
+      <dl>
+        {keahlian.kelompok.map((k) => <div><dt>{k.nama}</dt><dd>{k.isi.join(', ')}</dd></div>)}
       </dl>
-      {(keahlian.contoh || pengalaman.contoh) && <p class="tanda">Jabatan dan sertifikasi berasal dari LinkedIn. Daftar keahlian masih contoh, dan riwayat kerja menyusul.</p>}
-    </div>
-    <div>
-      <h3 class="sub">Keahlian</h3>
-      <dl class="ahli">
-        {keahlian.kelompok.map((k) => (
-          <div><dt>{k.nama}</dt><dd>{k.isi.join(', ')}</dd></div>
-        ))}
-      </dl>
-      <h3 class="sub">Pengalaman</h3>
-      <ul class="riwayat">
-        {pengalaman.daftar.map((p) => (
-          <li><div><h4>{p.jabatan}</h4><p>{p.tempat}</p></div><p>{p.isi}</p></li>
-        ))}
+    </section>
+    <section class="kartu riwayat">
+      <h2>Pengalaman</h2>
+      {pengalaman.contoh && <p class="tanda">Jabatan berasal dari LinkedIn. Rinciannya menyusul.</p>}
+      <ul>
+        {pengalaman.daftar.map((p) => <li><h3>{p.jabatan}</h3><p>{p.tempat}</p><p>{p.isi}</p></li>)}
       </ul>
-    </div>
-  </section>
+    </section>
+  </div>
 </Dasar>
