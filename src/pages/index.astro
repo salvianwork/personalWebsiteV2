@@ -18,8 +18,13 @@ const langkah = [
 <Dasar>
   <section class="pita muka">
     <div class="sapa">
+      <p class="siapa"><b>{profil.nama}</b> {profil.peran}</p>
       <h1>{profil.judul}</h1>
       <p>{profil.intro}</p>
+      <div class="jalur">
+        <a class="tombol" href="#skenario">Lihat skenario</a>
+        <a class="tombol sepi" href="#kontak">Hubungi saya</a>
+      </div>
       <div class="pemandu">
         <button type="button" id="spido" aria-label="Sapa Spido, si spidol"><Spido /></button>
         <p class="balon" role="status">Hai, saya Spido! Ambil satu spidol di papan, nanti saya gambarkan solusinya.</p>
@@ -51,26 +56,26 @@ const langkah = [
     </div>
   </section>
 
-  <section class="pita coba" id="coba">
-    <h2>Giliran Anda jadi solution architect</h2>
-    <Rakit />
-  </section>
-
   <section class="pita" id="skenario">
     <h2>Tiga masalah, dari pertanyaan sampai ukuran keberhasilan</h2>
     <p class="antar">Ini rancangan ilustratif, bukan proyek pelanggan. Tujuannya menunjukkan cara berpikir tanpa membuka data siapa pun.</p>
-    <ul class="daftar">
+    <ul class="kisi">
       {skenario.map((s) => (
-        <li class={s.spidol}>
+        <li class={`kartu ${s.spidol}`}>
           <a href={`${akar}skenario/${s.slug}/`}>
-            <div class="mini"><Tokoh jenis={s.tokoh} /></div>
+            <div class="gambar"><Tokoh jenis={s.tokoh} /></div>
             <h3>{s.judul}</h3>
             <p>Diukur dari {s.ukuran.map((u) => u.nama.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ', dan $1')}.</p>
-            
+            <span class="buka">Buka rancangan</span>
           </a>
         </li>
       ))}
     </ul>
+  </section>
+
+  <section class="pita coba" id="coba">
+    <h2>Giliran Anda jadi solution architect</h2>
+    <Rakit />
   </section>
 
   <section class="pita proses" id="cara-kerja">

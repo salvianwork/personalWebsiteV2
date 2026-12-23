@@ -59,6 +59,23 @@ const komponen = [
     const penuh = pilihan.length === 3;
     kata.textContent = penuh ? `${pesan} ${penutup[cocok]}` : pesan;
     ulang.hidden = !penuh;
+    if (cocok === 3) rayakan();
+  }
+  // Potongan kertas sekali jalan saat rancangan tepat.
+  function rayakan() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const meja = akar.querySelector<HTMLElement>('.meja')!;
+    for (let i = 0; i < 28; i++) {
+      const k = document.createElement('i');
+      k.className = 'kertas-kecil';
+      k.style.background = ['#2563eb', '#d92b2b', '#ffd43b', '#ff9ecd'][i % 4];
+      k.style.left = `${8 + Math.random() * 84}%`;
+      meja.append(k);
+      k.animate(
+        [{ translate: '0 0', rotate: '0deg', opacity: 1 }, { translate: `${Math.random() * 120 - 60}px ${180 + Math.random() * 160}px`, rotate: `${Math.random() * 720}deg`, opacity: 0 }],
+        { duration: 900 + Math.random() * 700, easing: 'ease-in' }
+      ).finished.then(() => k.remove());
+    }
   }
   tombol.forEach((t) => t.addEventListener('click', () => {
     if (pilihan.includes(t)) {
