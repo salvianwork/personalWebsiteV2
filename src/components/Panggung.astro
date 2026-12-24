@@ -1,0 +1,26 @@
+---
+import type { Skenario } from '../data/skenario';
+// Simpul diagram. Benang di kanvas mengikuti letak simpul-simpul ini.
+interface Props { s: Skenario; muat?: boolean }
+const { s, muat = false } = Astro.props;
+const inti = s.kolom.flat().find((k) => k.inti)!;
+---
+<div class="rancangan">
+  <div id={`panggung-${s.slug}`} class="panggung" data-benang={muat ? 'kusut arsitektur' : 'arsitektur'} data-muat={muat ? '' : undefined} role="group" aria-label={s.alur}>
+    {s.kolom.map((isi, k) => isi.map((n, j) => (
+      <button type="button" class:list={['simpul', { inti: n.inti }]} data-k={k} data-arti={n.arti} aria-pressed={n.inti ? 'true' : 'false'}
+        style={`--a:${10 + (k * 80) / (s.kolom.length - 1)};--b:${50 + (j - (isi.length - 1) / 2) * 34}`}>{n.teks.join(' ')}</button>
+    )))}
+  </div>
+  <div class="arti" role="status"><b>{inti.teks.join(' ')}</b><span>{inti.arti}</span></div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.rancangan').forEach((r) => {
+    const simpul = [...r.querySelectorAll<HTMLButtonElement>('.simpul')];
+    simpul.forEach((n) => n.addEventListener('click', () => {
+      simpul.forEach((x) => x.setAttribute('aria-pressed', String(x === n)));
+      r.querySelector('.arti b')!.textContent = n.textContent;
+      r.querySelector('.arti span')!.textContent = n.dataset.arti!;
+    }));
+  });
+</script>
