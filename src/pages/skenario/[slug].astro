@@ -14,8 +14,8 @@ const akar = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 ---
 <Dasar judul={s.judul} ringkas={s.situasi}>
   <article>
-    <header class="pita malam pembuka" data-gelap>
-      <div class="lapis kepala">
+    <header class="pita kabut pembuka">
+      <div class="kepala">
         <h1>{s.judul}</h1>
         <div>
           <p class="kutip">“{s.kutipan}”</p>
@@ -23,35 +23,32 @@ const akar = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
           <p class="tanda">Rancangan ilustratif, bukan proyek pelanggan.</p>
         </div>
       </div>
-      <div class="lapis"><Panggung s={s} muat /></div>
+      <Panggung s={s} />
     </header>
-    <div class="pita terang berkepang">
-      <div class="kepang" id={`kepang-${s.slug}`} data-benang="kepang"></div>
-      <div class="lapis rinci">
-        <section><h2>Bagaimana ini bekerja</h2><p class="alur">{s.alur}</p></section>
-        <section>
-          <h2>Pertanyaan yang menentukan</h2>
-          <dl class="baris">{s.tanya.map((t) => <div><dt>{t.q}</dt><dd>{t.alasan}</dd></div>)}</dl>
-        </section>
-        <section>
-          <h2>Pilihan yang ditimbang</h2>
-          <div class="timbang">
-            {s.keputusan.map((k) => <div><h3>{k.pilihan}</h3><p><b>Untung</b>{k.untung}</p><p><b>Risiko</b>{k.risiko}</p></div>)}
-          </div>
-        </section>
-        <section>
-          <h2>Rencana uji coba</h2>
-          <ul class="baris">{s.poc.map((p) => <li>{p}</li>)}</ul>
-        </section>
-        <section>
-          <h2>Ukuran keberhasilan</h2>
-          <dl class="baris">{s.ukuran.map((u) => <div><dt>{u.nama}</dt><dd>{u.arti}</dd></div>)}</dl>
-        </section>
-        <nav class="studi" aria-label="Skenario lain">
-          <a href={`${akar}skenario/${lanjut.slug}/`}><p>Rancangan berikutnya</p><h3>{lanjut.judul}</h3></a>
-          <a class="semua" href={`${akar}#skenario`}>Semua rancangan</a>
-        </nav>
-      </div>
+    <div class="pita rinci">
+      <section><h2>Bagaimana ini bekerja</h2><p class="alur">{s.alur}</p></section>
+      <section>
+        <h2>Pertanyaan yang menentukan</h2>
+        <dl class="baris">{s.tanya.map((t) => <div><dt>{t.q}</dt><dd>{t.alasan}</dd></div>)}</dl>
+      </section>
+      <section>
+        <h2>Pilihan yang ditimbang</h2>
+        <div class="timbang">
+          {s.keputusan.map((k) => <div><h3>{k.pilihan}</h3><p><b>Untung</b>{k.untung}</p><p><b>Risiko</b>{k.risiko}</p></div>)}
+        </div>
+      </section>
+      <section>
+        <h2>Rencana uji coba</h2>
+        <ul class="baris satu">{s.poc.map((p) => <li>{p}</li>)}</ul>
+      </section>
+      <section>
+        <h2>Ukuran keberhasilan</h2>
+        <dl class="baris">{s.ukuran.map((u) => <div><dt>{u.nama}</dt><dd>{u.arti}</dd></div>)}</dl>
+      </section>
+      <nav aria-label="Rancangan lain">
+        <a class="lanjut" href={`${akar}skenario/${lanjut.slug}/`}><span>Rancangan berikutnya</span>{lanjut.judul}</a>
+        <a class="lengkap" href={`${akar}#rancang`}>Semua rancangan</a>
+      </nav>
     </div>
   </article>
 </Dasar>

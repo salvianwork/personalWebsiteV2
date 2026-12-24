@@ -1,14 +1,15 @@
 ---
 import type { Skenario } from '../data/skenario';
-// Simpul diagram. Benang di kanvas mengikuti letak simpul-simpul ini.
-interface Props { s: Skenario; muat?: boolean }
-const { s, muat = false } = Astro.props;
+// Diagram solusi. Garis di kanvas mengikuti letak simpul, dan menyala sesuai simpul yang dipilih.
+interface Props { s: Skenario }
+const { s } = Astro.props;
 const inti = s.kolom.flat().find((k) => k.inti)!;
 ---
 <div class="rancangan">
-  <div id={`panggung-${s.slug}`} class="panggung" data-benang={muat ? 'kusut arsitektur' : 'arsitektur'} data-muat={muat ? '' : undefined} role="group" aria-label={s.alur}>
+  <div class="panggung" role="group" aria-label={s.alur}>
+    <canvas data-untai="arsitektur" aria-hidden="true"></canvas>
     {s.kolom.map((isi, k) => isi.map((n, j) => (
-      <button type="button" class:list={['simpul', { inti: n.inti }]} data-k={k} data-arti={n.arti} aria-pressed={n.inti ? 'true' : 'false'}
+      <button type="button" class:list={['simpul', { inti: n.inti }]} data-k={k} data-n={j} data-isi={isi.length} data-arti={n.arti} aria-pressed={n.inti ? 'true' : 'false'}
         style={`--a:${10 + (k * 80) / (s.kolom.length - 1)};--b:${50 + (j - (isi.length - 1) / 2) * 34}`}>{n.teks.join(' ')}</button>
     )))}
   </div>

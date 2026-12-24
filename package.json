@@ -8,8 +8,8 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@fontsource-variable/familjen-grotesk": "^5.3.1",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource-variable/ysabeau": "^5.3.1",
     "astro": "^7.5.3"
   }
 }

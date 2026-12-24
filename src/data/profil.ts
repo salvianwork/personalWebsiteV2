@@ -12,7 +12,7 @@ export const draf = true;
 export const profil = {
   nama: import.meta.env.PUBLIC_NAMA ?? 'Nama lengkap',
   peran: 'Solution Engineer',
-  judul: 'Kusut itu wajar. Mengurainya pekerjaan saya.',
+  judul: 'Dari masalah bisnis ke rancangan yang bisa dibuktikan.',
   intro:
     'Saya bekerja di sisi presales: menggali kebutuhan pelanggan, merancang solusinya, lalu membuktikannya lewat demo.',
 };

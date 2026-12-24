@@ -4,12 +4,6 @@ import Panggung from '../components/Panggung.astro';
 import { keahlian, pengalaman, profil } from '../data/profil';
 import { skenario } from '../data/skenario';
 const akar = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
-const keluhan = ['Datanya di lima lembar kerja', 'Angka laporannya beda-beda', 'Pelanggan mengulang cerita', 'Prospek keburu dingin', 'Chat di ponsel pribadi'];
-const tanya = [
-  { q: 'Di mana tepatnya macet?', isi: 'Bukan “sistemnya lambat”, tetapi langkah mana, oleh siapa, dan seberapa sering.' },
-  { q: 'Siapa yang paling terdampak?', isi: 'Orang yang mengeluh dan orang yang memutuskan sering kali berbeda.' },
-  { q: 'Kapan ini dianggap selesai?', isi: 'Satu ukuran yang disepakati di awal lebih berguna daripada sepuluh fitur.' },
-];
 const langkah = [
   { nama: 'Gali', isi: 'Bertanya sampai masalah, dampak, dan pengambil keputusannya jelas.', hasil: 'Catatan kebutuhan' },
   { nama: 'Rancang', isi: 'Menyusun arsitektur beserta pilihan, risiko, dan batas ruang lingkup.', hasil: 'Rancangan solusi' },
@@ -19,105 +13,66 @@ const langkah = [
 ];
 ---
 <Dasar>
-  <section class="pita malam muka" data-gelap>
-    <div id="simpul-awal" class="ruang" data-benang="kusut">
-      {keluhan.map((k) => <span class="label">{k}</span>)}
-    </div>
+  <section class="pita muka">
+    <canvas data-untai="alir" aria-hidden="true"></canvas>
     <div class="lapis">
       <h1>{profil.judul}</h1>
       <p>{profil.intro}</p>
       <div class="aksi">
-        <button type="button" class="tombol" id="urai">Urai benangnya</button>
-        <p class="petunjuk">atau tarik sendiri</p>
+        <a class="tombol" href="#rancang">Lihat rancangan</a>
+        <a class="tombol sepi" href="#kontak">Kontak</a>
       </div>
     </div>
   </section>
 
-  <section class="malam tahan" data-tahan data-gelap>
-    <div class="pita lengket">
-      <div class="lapis">
-        <h2>Saya mulai dengan bertanya, bukan menawarkan.</h2>
-        <ol class="tanya">
-          {tanya.map((t) => <li><h3>{t.q}</h3><p>{t.isi}</p></li>)}
-        </ol>
-      </div>
-      <div class="ruang" id="ruang-urai" data-benang="kusut longgar"></div>
+  <section class="pita kabut rancang" id="rancang">
+    <div class="kepala">
+      <h2>Tiga masalah yang sering muncul, dan cara saya merancangnya</h2>
+      <p>Pilih masalahnya, lalu ketuk satu bagian untuk melihat tugasnya. Ini rancangan ilustratif, bukan proyek pelanggan.</p>
     </div>
-  </section>
-
-  <section class="pita terang rancang" id="rancang">
-    <div class="lapis">
-      <h2>Lalu polanya terlihat.</h2>
-      <p>Benang yang sama, sekarang punya arah. Pilih masalahnya, lalu ketuk simpul untuk tahu tugasnya.</p>
-      <fieldset class="pilih">
-        <legend class="sembunyi">Pilih masalah pelanggan</legend>
-        {skenario.map((s, i) => (
-          <label><input type="radio" name="skenario" id={`pilih-${s.slug}`} checked={i === 0} /><span>{s.tombol}</span></label>
-        ))}
-      </fieldset>
-    </div>
+    <fieldset class="pilih">
+      <legend class="sembunyi">Pilih masalah pelanggan</legend>
+      {skenario.map((s, i) => (
+        <label><input type="radio" name="skenario" id={`pilih-${s.slug}`} checked={i === 0} /><span>{s.tombol}</span></label>
+      ))}
+    </fieldset>
     {skenario.map((s) => (
-      <div class="opsi lapis">
+      <div class="opsi">
         <Panggung s={s} />
-        <a class="lengkap" href={`${akar}skenario/${s.slug}/`}>Baca rancangan lengkap</a>
+        <a class="lengkap" href={`${akar}skenario/${s.slug}/`} aria-label={`Baca rancangan lengkap: ${s.judul}`}>Baca rancangan lengkap</a>
       </div>
     ))}
   </section>
 
-  <section class="pita merah-muda" id="cara-kerja">
-    <div class="lapis kepala">
-      <h2>Lima tahap, satu benang merah.</h2>
-      <p>Setiap tahap meninggalkan dokumen yang bisa dipakai. Coba petik benangnya.</p>
+  <section class="pita beri" id="cara-kerja">
+    <div class="kepala">
+      <h2>Dari percakapan pertama sampai serah terima</h2>
+      <p>Setiap tahap berakhir dengan dokumen yang bisa dipakai tim pelanggan.</p>
     </div>
-    <ol class="tahap" id="benang-tahap" data-benang="sejajar">
-      {langkah.map((l) => <li><h3 class="lapis">{l.nama}</h3><p class="lapis">{l.isi}</p><p class="lapis hasil">{l.hasil}</p></li>)}
-    </ol>
+    <div class="jalur">
+      <canvas data-untai="tahap" aria-hidden="true"></canvas>
+      <ol class="tahap">
+        {langkah.map((l) => <li><i data-titik></i><h3>{l.nama}</h3><p>{l.isi}</p><p class="hasil">{l.hasil}</p></li>)}
+      </ol>
+    </div>
   </section>
 
-  <section class="pita terang berkepang">
-    <div class="kepang" id="kepang-beranda" data-benang="kepang"></div>
-    <div class="lapis">
-      <div id="skenario">
-        <h2>Tiga rancangan, dibedah sampai ke risikonya</h2>
-        <p class="tanda">Rancangan ilustratif, bukan proyek pelanggan.</p>
-        <ul class="studi">
-          {skenario.map((s) => (
-            <li><a href={`${akar}skenario/${s.slug}/`}>
-              <h3>{s.judul}</h3>
-              <p>Diukur dari {s.ukuran.map((u) => u.nama.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ', dan $1')}.</p>
-            </a></li>
-          ))}
-        </ul>
-      </div>
-      <div id="tentang" class="tentang">
-        <h2>{profil.nama}</h2>
-        <p class="peran">{profil.peran}, {pengalaman.sertifikasi.join(', ')}</p>
-        {(keahlian.contoh || pengalaman.contoh) && <p class="tanda">Jabatan dan sertifikasi berasal dari LinkedIn. Daftar keahlian masih contoh, dan riwayat kerja menyusul.</p>}
-        <dl class="ahli">
-          {keahlian.kelompok.map((k) => <div><dt>{k.nama}</dt><dd>{k.isi.join(', ')}</dd></div>)}
-        </dl>
-        <h3>Pengalaman</h3>
-        <ul class="riwayat">
-          {pengalaman.daftar.map((p) => <li><div><h4>{p.jabatan}</h4><p>{p.tempat}</p></div><p>{p.isi}</p></li>)}
-        </ul>
-      </div>
+  <section class="pita tentang" id="tentang">
+    <div>
+      <h2>{profil.nama}</h2>
+      <p class="peran">{profil.peran}</p>
+      <p>{pengalaman.sertifikasi.join(', ')}</p>
+      {(keahlian.contoh || pengalaman.contoh) && <p class="tanda">Jabatan dan sertifikasi berasal dari LinkedIn. Daftar keahlian masih contoh, dan riwayat kerja menyusul.</p>}
+    </div>
+    <div>
+      <h3>Keahlian</h3>
+      <dl class="baris">
+        {keahlian.kelompok.map((k) => <div><dt>{k.nama}</dt><dd>{k.isi.join(', ')}</dd></div>)}
+      </dl>
+      <h3>Pengalaman</h3>
+      <ul class="baris">
+        {pengalaman.daftar.map((p) => <li><div><b>{p.jabatan}</b><p>{p.tempat}</p></div><p>{p.isi}</p></li>)}
+      </ul>
     </div>
   </section>
 </Dasar>
-<script>
-  // Gulir pelan sampai benang terurai menjadi rancangan. Gerakan pengguna menghentikannya.
-  document.querySelector('#urai')!.addEventListener('click', () => {
-    const tuju = document.querySelector('#rancang')!.getBoundingClientRect().top + scrollY;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return scrollTo(0, tuju);
-    const dari = scrollY, mulai = performance.now(), lama = 5200;
-    let henti = false;
-    for (const e of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(e, () => { henti = true; }, { once: true, passive: true });
-    const maju = (t: number) => {
-      if (henti) return;
-      const x = Math.min(1, (t - mulai) / lama);
-      scrollTo({ top: dari + (tuju - dari) * (x < 0.5 ? 2 * x * x : 1 - (2 - 2 * x) ** 2 / 2), behavior: 'instant' });
-      if (x < 1) requestAnimationFrame(maju);
-    };
-    requestAnimationFrame(maju);
-  });
-</script>
